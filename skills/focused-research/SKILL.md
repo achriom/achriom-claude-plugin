@@ -35,7 +35,7 @@ The corpus is your complete universe. You cannot see outside it. This is intenti
 | `search(media_type, query)` | Search within scope only |
 | `get_details(media_type, title)` | Full details (only works for scoped items) |
 | `expand_research_scope(title, media_type)` | Add item when user explicitly requests |
-| `search_book_content(title, query)` | Semantic search in uploaded books |
+| `search_book_content(book_title, query)` | Semantic search in uploaded books |
 | `search_youtube(query)` | Find relevant videos |
 
 ## Expanding the Corpus

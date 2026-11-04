@@ -1,7 +1,7 @@
 {
   "name": "achriom",
-  "version": "1.3.0",
-  "description": "Personal librarian for your media collection. Deep analysis of books, movies, albums, TV shows, anime, podcasts, and games with curated lists, cross-media recommendations, and pattern recognition.",
+  "version": "1.4.0",
+  "description": "Personal librarian for your media collection. Deep analysis of books, movies, albums, TV shows, anime, podcasts, games and manga with curated lists, cross-media recommendations, and pattern recognition.",
   "author": {
     "name": "Achriom",
     "email": "hello@achriom.com"
@@ -25,6 +25,8 @@
     "media",
     "library",
     "lists",
-    "recommendations"
+    "recommendations",
+    "manga",
+    "challenges"
   ]
 }

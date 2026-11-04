@@ -18,7 +18,7 @@ allowed-tools:
 
 # /discover: Follow a Thread Across Your Library
 
-Take a theme, mood, or idea and trace it through everything you own. Books, films, albums, shows, anime, podcasts, games, find where the thread appears across media.
+Take a theme, mood, or idea and trace it through everything you own. Books, movies, albums, shows, anime, podcasts, games, manga, find where the thread appears across media.
 
 ## Invocation
 
@@ -56,7 +56,7 @@ search(media_type="show", query="theme")
 search(media_type="anime", query="theme")
 search(media_type="podcast", query="theme")
 search(media_type="game", query="theme")
-search_library(query="theme")                        # All seven types at once, by meaning
+search_library(query="theme")                        # All eight types at once, by meaning
 get_by_rating(min_rating=4)                          # Top-rated for pattern matching
 get_timeline()                                       # Temporal patterns
 get_signals()                                        # Behavioral patterns

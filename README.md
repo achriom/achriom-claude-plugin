@@ -1,8 +1,8 @@
 # Achriom
 
-The media memory layer for AI agents and their humans. Books, movies, albums, TV shows, anime, podcasts, and games, tracked, analyzed, and searchable from Claude, ChatGPT, or any MCP client.
+The media memory layer for AI agents and their humans. Books, movies, albums, TV shows, anime, podcasts, games and manga, tracked, analyzed, and searchable from Claude, ChatGPT, or any MCP client.
 
-**48 tools** · **20 skills** (9 you can call by name) · **7 media types** · **Free for all accounts**
+**75 tools** · **20 skills** (9 you can call by name) · **8 media types** · **Free for all accounts**
 
 ---
 
@@ -91,7 +91,10 @@ In Claude Code: `claude mcp add --transport http achriom https://mcp.achriom.com
 
 ## What the Tools Do
 
-- **Search**: by title, creator, genre, theme, mood, or rating, in one media type or across all seven by meaning
+- **Search**: by title, creator, genre, theme, mood, or rating, in one media type or across all eight by meaning
+- **Remember as you talk**: say "just finished Severance" or "I want to read Piranesi" and it's saved, with the date and rating you gave
+- **Ask anything**: one read-only query over your own library for questions no single tool answers ("albums I rated 4+ but never finished")
+- **Your taste in brief**: what you loved, the creators you return to, what you're in the middle of, for any agent
 - **Item details**: full metadata with AI analysis and your notes
 - **Collection stats**: patterns across ratings, genres, themes, eras
 - **Read and write**: update ratings, status, notes, format, priority, and progress from any client
@@ -101,6 +104,8 @@ In Claude Code: `claude mcp add --transport http achriom https://mcp.achriom.com
 - **Recommendations**: what people with overlapping taste also keep, across all media or seeded from one title you own, drawn from other libraries in aggregate and never anyone's individual list
 - **A dated diary**: log finishes and re-reads, rewatches, and re-listens with dates (a year alone is kept as a year), set or fix started, finished, and added dates, and backfill up to 250 entries in one call
 - **Undo**: clear a rating, delete a logged event
+- **Challenges**: keep a reading or watching challenge you're doing, its dates, prompts and count, and the titles you pick for each prompt
+- **Your page**: headline, currently, style, pins, your 9, favorites, reviews, and what's hidden
 - **Recently added**: your library in the order you added it
 - **Exact matching**: every tool that acts on one item takes its id as well as its title; an ambiguous title returns the candidates and changes nothing
 - **Bulk operations**: add or update multiple items at once
@@ -109,7 +114,7 @@ In Claude Code: `claude mcp add --transport http achriom https://mcp.achriom.com
 - **YouTube search**: trailers, interviews, video essays
 - **Book search**: semantic search inside uploaded EPUBs and PDFs
 
-Metadata sources: Open Library for books, TMDB for movies, TVDB for shows, Discogs for albums, AniList for anime, and IGDB for games. Games metadata is powered by IGDB.com.
+Metadata sources: Open Library for books, TMDB for movies, TVDB for shows, Discogs for albums, AniList for anime and manga, Podcast Index for podcasts, and IGDB for games. Games metadata is powered by IGDB.com.
 
 ---
 

@@ -37,7 +37,7 @@ search(media_type="album", query="isolation")
 search_library(query="isolation")   # book, movie, album, show, anime, podcast, game at once
 ```
 
-`search` matches literal keywords in one media type. `search_library` searches by meaning across all seven, so reach for it when the wording of a theme will not appear verbatim in any field.
+`search` matches literal keywords in one media type. `search_library` searches by meaning across all eight, so reach for it when the wording of a theme will not appear verbatim in any field.
 
 ### 3. Identify Patterns
 
