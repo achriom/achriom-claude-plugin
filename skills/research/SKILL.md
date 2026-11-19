@@ -2,16 +2,6 @@
 name: research
 description: Enter focused research mode on a curated set of items from your collection
 argument-hint: "<topic or list of items>"
-allowed-tools:
-  - mcp__plugin_achriom_achriom__search
-  - mcp__plugin_achriom_achriom__get_details
-  - mcp__plugin_achriom_achriom__get_scope_info
-  - mcp__plugin_achriom_achriom__expand_research_scope
-  - mcp__plugin_achriom_achriom__search_book_content
-  - mcp__plugin_achriom_achriom__read_book_section
-  - mcp__plugin_achriom_achriom__get_track_previews
-  - mcp__plugin_achriom_achriom__search_youtube
-  - mcp__plugin_achriom_achriom__save_insight
 ---
 
 # /research: Focused Research Mode

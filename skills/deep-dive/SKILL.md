@@ -2,16 +2,6 @@
 name: deep-dive
 description: Deep analysis of a specific book, film, album, show, anime, podcast, or game in your collection
 argument-hint: "<title or topic>"
-allowed-tools:
-  - mcp__plugin_achriom_achriom__search
-  - mcp__plugin_achriom_achriom__get_details
-  - mcp__plugin_achriom_achriom__get_track_previews
-  - mcp__plugin_achriom_achriom__search_youtube
-  - mcp__plugin_achriom_achriom__search_book_content
-  - mcp__plugin_achriom_achriom__read_book_section
-  - mcp__plugin_achriom_achriom__get_context
-  - mcp__plugin_achriom_achriom__add_item
-  - mcp__plugin_achriom_achriom__lookup_item
 ---
 
 # /deep-dive: Go Deep on Something

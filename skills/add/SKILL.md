@@ -2,18 +2,6 @@
 name: add
 description: Fast library intake. Add books, movies, albums, shows, anime, podcasts, or games you name, with correct identification and optional status in one pass
 argument-hint: "<titles, or 'I just finished X'>"
-allowed-tools:
-  - mcp__plugin_achriom_achriom__lookup_item
-  - mcp__plugin_achriom_achriom__add_item
-  - mcp__plugin_achriom_achriom__bulk_add_items
-  - mcp__plugin_achriom_achriom__update_status
-  - mcp__plugin_achriom_achriom__set_progress
-  - mcp__plugin_achriom_achriom__mark_tv_watched
-  - mcp__plugin_achriom_achriom__update_rating
-  - mcp__plugin_achriom_achriom__set_dates
-  - mcp__plugin_achriom_achriom__log_event
-  - mcp__plugin_achriom_achriom__bulk_log_events
-  - mcp__plugin_achriom_achriom__get_stats
 ---
 
 # /add: Build the Library Fast

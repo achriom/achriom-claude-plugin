@@ -2,16 +2,6 @@
 name: watched
 description: Log what you watched, with dates. Episode-level TV tracking, rewatches of films and shows, where you left off, and what episode is next
 argument-hint: "<show and episodes, or 'where was I'>"
-allowed-tools:
-  - mcp__plugin_achriom_achriom__mark_tv_watched
-  - mcp__plugin_achriom_achriom__get_show_progress
-  - mcp__plugin_achriom_achriom__get_by_status
-  - mcp__plugin_achriom_achriom__lookup_item
-  - mcp__plugin_achriom_achriom__add_item
-  - mcp__plugin_achriom_achriom__log_event
-  - mcp__plugin_achriom_achriom__set_dates
-  - mcp__plugin_achriom_achriom__delete_event
-  - mcp__plugin_achriom_achriom__update_status
 ---
 
 # /watched: Keep the Watch State True

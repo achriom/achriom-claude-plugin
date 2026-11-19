@@ -2,14 +2,6 @@
 name: lists
 description: Curated cross-media lists. Save a grouping that came up in conversation, read back what is on a list, and keep lists accurate across books, movies, albums, shows, anime, podcasts, and games
 argument-hint: "<list name, or 'save these as a list'>"
-allowed-tools:
-  - mcp__plugin_achriom_achriom__create_list
-  - mcp__plugin_achriom_achriom__add_to_list
-  - mcp__plugin_achriom_achriom__remove_from_list
-  - mcp__plugin_achriom_achriom__get_list
-  - mcp__plugin_achriom_achriom__lookup_item
-  - mcp__plugin_achriom_achriom__add_item
-  - mcp__plugin_achriom_achriom__search
 ---
 
 # /lists: Keep the Groupings That Matter

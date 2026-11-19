@@ -2,16 +2,6 @@
 name: collection-review
 description: Full audit of your collection, patterns, taste profile, gaps, and what your library says about you
 argument-hint: "<optional focus area>"
-allowed-tools:
-  - mcp__plugin_achriom_achriom__get_stats
-  - mcp__plugin_achriom_achriom__get_by_rating
-  - mcp__plugin_achriom_achriom__get_by_status
-  - mcp__plugin_achriom_achriom__get_timeline
-  - mcp__plugin_achriom_achriom__get_signals
-  - mcp__plugin_achriom_achriom__get_context
-  - mcp__plugin_achriom_achriom__get_user_profile
-  - mcp__plugin_achriom_achriom__search
-  - mcp__plugin_achriom_achriom__get_details
 ---
 
 # /collection-review: What Does Your Library Say About You?

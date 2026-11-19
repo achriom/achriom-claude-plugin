@@ -2,18 +2,6 @@
 name: discover
 description: Explore a theme, mood, or idea across your entire collection
 argument-hint: "<theme, mood, or question>"
-allowed-tools:
-  - mcp__plugin_achriom_achriom__get_stats
-  - mcp__plugin_achriom_achriom__search
-  - mcp__plugin_achriom_achriom__search_library
-  - mcp__plugin_achriom_achriom__get_details
-  - mcp__plugin_achriom_achriom__get_by_rating
-  - mcp__plugin_achriom_achriom__get_timeline
-  - mcp__plugin_achriom_achriom__get_signals
-  - mcp__plugin_achriom_achriom__get_context
-  - mcp__plugin_achriom_achriom__get_track_previews
-  - mcp__plugin_achriom_achriom__search_youtube
-  - mcp__plugin_achriom_achriom__search_book_content
 ---
 
 # /discover: Follow a Thread Across Your Library

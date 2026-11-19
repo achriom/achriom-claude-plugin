@@ -2,22 +2,6 @@
 name: recommend
 description: Get a personalized recommendation based on your collection, mood, or a specific theme
 argument-hint: "<mood, theme, or 'something like [title]'>"
-allowed-tools:
-  - mcp__plugin_achriom_achriom__get_stats
-  - mcp__plugin_achriom_achriom__get_by_rating
-  - mcp__plugin_achriom_achriom__get_by_status
-  - mcp__plugin_achriom_achriom__get_timeline
-  - mcp__plugin_achriom_achriom__get_signals
-  - mcp__plugin_achriom_achriom__get_recommendations
-  - mcp__plugin_achriom_achriom__get_context
-  - mcp__plugin_achriom_achriom__search
-  - mcp__plugin_achriom_achriom__get_details
-  - mcp__plugin_achriom_achriom__get_track_previews
-  - mcp__plugin_achriom_achriom__preview_album
-  - mcp__plugin_achriom_achriom__search_youtube
-  - mcp__plugin_achriom_achriom__search_book_content
-  - mcp__plugin_achriom_achriom__add_item
-  - mcp__plugin_achriom_achriom__lookup_item
 ---
 
 # /recommend: What Should I Read / Watch / Listen To / Play?

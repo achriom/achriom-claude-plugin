@@ -2,11 +2,6 @@
 name: portrait
 description: Present your Taste Portrait, Achriom's synthesized reading of who you are through what you collect
 argument-hint: "(no arguments)"
-allowed-tools:
-  - mcp__plugin_achriom_achriom__get_taste_portrait
-  - mcp__plugin_achriom_achriom__get_stats
-  - mcp__plugin_achriom_achriom__get_signals
-  - mcp__plugin_achriom_achriom__search
 ---
 
 # /portrait: Your Taste, Read Back to You
