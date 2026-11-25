@@ -46,6 +46,7 @@ Sign in with your Achriom account when prompted. No API keys or manual config ne
 | `/achriom:discover` | Trace a theme or idea across your entire collection |
 | `/achriom:research` | Focused deep-study mode on a curated subset |
 | `/achriom:collection-review` | Full library audit, patterns, taste profile, gaps |
+| `/achriom:start` | New here: your first titles in, a list brought over, the ten that make your portrait |
 | `/achriom:add` | Fast intake of whatever you name, identified correctly |
 | `/achriom:watched` | Log what you watched with dates: episodes, rewatches, where you left off |
 | `/achriom:lists` | Save, read, and edit curated cross-media lists |
