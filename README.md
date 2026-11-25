@@ -36,7 +36,6 @@ Sign in with your Achriom account when prompted. No API keys or manual config ne
 | `recommendations` | "What should I read/watch/play next?" questions |
 | `collection-insights` | Pattern recognition across your full library |
 | `focused-research` | Deep study on a curated subset of items |
-| `stop-slop` | Writing quality filter, always on |
 
 **Skills you can call by name** (type them, or just ask in your own words):
 
