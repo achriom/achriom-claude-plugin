@@ -1,6 +1,6 @@
 ---
 name: deep-dive
-description: Deep analysis of a specific book, film, album, show, anime, podcast, or game in your collection
+description: Deep analysis of a specific book, movie, album, show, anime, podcast, or game in your collection
 argument-hint: "<title or topic>"
 ---
 
@@ -24,7 +24,7 @@ Full analysis of a single item, themes, craft, context, connections. The kind of
 Find the item in the collection:
 
 ```
-search(media_type, query="title or topic")
+search(query="title or topic")
 get_details(media_type, title)
 ```
 
@@ -36,69 +36,32 @@ If the user specified a particular angle ("the cinematography in..."), note that
 
 Using the appropriate media-specific analysis skill (**book-analysis**, **movie-analysis**, **music-analysis**, **show-analysis**, **anime-analysis**, or **games-analysis**):
 
-**For books:**
+Start with the title itself, then what they have around it:
+
 ```
-get_details(media_type="book", title="...")
-search_book_content(book_title="...", query="key themes")   # if content available
-search(media_type="book", query="author name")               # other works in collection
-search_youtube(query="author name interview")
+get_details(media_type, title)
+search(query="the author, director, artist, studio, creator or developer")
+search(query="the franchise or series")
+search(query="key themes", in="books", book="...")      # a book they uploaded: quote it
 ```
 
-**For films:**
-```
-get_details(media_type="movie", title="...")
-search(media_type="movie", query="director name")
-search_youtube(query="film title video essay")
-search_youtube(query="film title behind the scenes")
-```
+Then use your own web search for what is outside their library, and give the links:
 
-**For albums:**
-```
-get_details(media_type="album", title="...")
-get_track_previews(album_title="...", max_tracks=5)          # ALWAYS play the music
-search(media_type="album", query="artist name")
-search_youtube(query="artist album live performance")
-```
-
-**For shows:**
-```
-get_details(media_type="show", title="...")
-search_youtube(query="show title behind the scenes")
-search(media_type="show", query="creator name")
-```
-
-**For anime:**
-```
-get_details(media_type="anime", title="...")
-search_youtube(query="anime title opening")
-search_youtube(query="anime title sakuga analysis")
-search(media_type="anime", query="studio name")
-```
-
-**For podcasts:**
-```
-get_details(media_type="podcast", title="...")
-search(media_type="podcast", query="host or subject")
-search_youtube(query="podcast title interview")
-```
-
-**For games:**
-```
-get_details(media_type="game", title="...")
-search_youtube(query="game title design retrospective")
-search(media_type="game", query="developer name")
-search(media_type="game", query="franchise name")
-```
+- **Books:** an author interview, the book's reception
+- **Movies:** a video essay, how it was made
+- **Albums:** somewhere to hear it, a live performance
+- **Shows:** how it was made, the writers talking about it
+- **Anime:** the opening, a breakdown of the animation
+- **Podcasts:** the host or the subject elsewhere
+- **Games:** a design retrospective, the soundtrack
 
 ### Step 3: Find Collection Connections
 
 Look for how this item connects to the rest of their library:
 
 ```
-search(media_type="book", query="shared theme")
-search(media_type="movie", query="shared theme")
-search(media_type="album", query="shared theme")
-get_context()                                    # broader behavioral context
+search(query="shared theme")    # every kind at once, by meaning
+get_taste()                      # what they love and return to
 ```
 
 ### Step 4: Build the Analysis
@@ -109,7 +72,7 @@ Draw from the appropriate analysis skill. Include:
 2. **Context**: when it was made, what was happening, why it matters
 3. **Their relationship to it**: their rating, notes, status, when they added it
 4. **Collection connections**: other items that share DNA with this one
-5. **Something to experience**: embedded media (don't just describe, show)
+5. **Something to experience**: a link to hear or watch (don't just describe)
 
 If the user asked about a specific angle, lead with that. Otherwise, lead with whatever is most interesting.
 
@@ -129,7 +92,7 @@ Lead with the most interesting observation about this work.]
 [2-3 paragraphs of actual analysis. Quote the work where possible.
 Reference specific scenes, tracks, chapters, episodes.]
 
-[Embedded media, video essay, live performance, interview clip]
+[A link: video essay, live performance, interview]
 
 ### [Angle 2]
 
@@ -148,9 +111,9 @@ your notes about [X], I think what grabbed you was..."]
 
 ## Notes
 
-- For albums, ALWAYS play track previews. The analysis should be accompanied by the actual music.
-- For anime, embed the opening, it's often a work of art in itself
-- For games, give the completion time from `time_to_beat` whenever the analysis touches whether to start it
+- For albums, always link to somewhere they can hear it. The analysis should come with the actual music.
+- For anime, link the opening, it's often a work of art in itself
+- For games, give the completion time from `get_details` whenever the analysis touches whether to start it
 - If the user has notes on the item, incorporate them. Their perspective is part of the analysis.
 - Don't try to cover everything. Go deep on 2-3 angles rather than shallow on 8.
 - If the item isn't in their collection, the "In Your Collection" section becomes "What This Connects To", reference items they DO own

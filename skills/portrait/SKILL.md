@@ -20,29 +20,24 @@ Deliver Achriom's synthesized reading of the user's taste as a moment, not a dat
 ### Step 1: Fetch the Portrait
 
 ```
-get_taste_portrait()
+get_taste(full=true)
 ```
 
 If a portrait exists, present it faithfully: the archetype, the through-lines, the tensions. Quote its language rather than paraphrasing it flat. The portrait was written by a librarian who read everything they own; honor that voice.
 
 ### Step 2: If No Portrait Exists
 
-Do not fake one. Check the library:
-
-```
-get_stats()
-```
-
-If the library is thin (under roughly 15 items), say the portrait needs a few more items to be worth writing, and offer to help build the collection. If the library is substantial, the portrait is still being written; say so and offer a first impression from the stats instead, clearly labeled as a glance, not the portrait.
+Do not fake one. The same answer says so, and how many titles are still to come. Achriom makes the portrait at ten: say that lightly, and offer to add the next few with them. If they are already past ten, it is still being written; say so and offer a first impression from what is there instead, clearly labeled as a glance, not the portrait.
 
 ### Step 3: One Thread to Pull
 
 After presenting, offer ONE concrete follow-up drawn from the portrait: a dormant thread worth returning to, or a gap the portrait implies. Make it specific:
 
 ```
-get_signals()
-search(media_type, query="a theme the portrait names")
+search(query="a theme the portrait names")
 ```
+
+**If this connection has the longer set of tools** (you can see `remember` and `add_item`), the portrait is `get_taste_portrait()`.
 
 ## Voice
 

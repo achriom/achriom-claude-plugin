@@ -24,14 +24,18 @@ A comprehensive review of your entire collection. Patterns, taste evolution, the
 Pull everything:
 
 ```
-get_stats()                                    # Size, composition, media breakdown
-get_by_rating(min_rating=5)                    # The all-time favorites
-get_by_rating(min_rating=4)                    # The broader "loved it" tier
-get_by_rating(max_rating=2)                    # What didn't land
-get_by_status(media_type, status="unread")     # The backlog (all types)
-get_timeline()                                 # When things were added
-get_signals()                                  # Behavioral patterns
-get_context()                                  # Broader context
+# Their portrait, what they return to, and what repeats
+get_taste(full=true)
+# What is here, by kind and status
+query(sql="SELECT kind, status, count(*) AS n, round(avg(rating), 1) AS stars FROM me.items GROUP BY kind, status ORDER BY kind")
+# What they loved, best first
+query(sql="SELECT kind, title, creator, year, rating FROM me.items WHERE rating >= 4 ORDER BY rating DESC, added DESC LIMIT 60")
+# What didn't land
+query(sql="SELECT kind, title, creator, rating FROM me.items WHERE rating <= 2")
+# What is waiting for them
+query(sql="SELECT kind, title, creator, year FROM me.items WHERE status IN ('unread', 'unwatched', 'unheard', 'unplayed', 'want_to_listen') ORDER BY added DESC LIMIT 60")
+# When things came in
+query(sql="SELECT date_trunc('month', added)::date AS month, kind, count(*) AS n FROM me.items GROUP BY 1, 2 ORDER BY 1")
 ```
 
 If the user asked about a specific media type or focus area, concentrate there. Otherwise, go wide.
@@ -43,8 +47,7 @@ Using the **collection-insights** skill, analyze systematically:
 **Thematic clusters:**
 Search for recurring themes across media types:
 ```
-search(media_type="book", query="isolation")
-search(media_type="movie", query="isolation")
+search(query="isolation")    # every kind at once, by meaning
 # Repeat for themes that emerge from the top-rated items
 ```
 
@@ -93,7 +96,7 @@ Synthesize everything into a profile, if this collection were a person, who woul
 | Media Type | Total | Completed | Backlog | Avg Rating |
 |-----------|-------|-----------|---------|------------|
 | Books | [n] | [n] | [n] | [n]/5 |
-| Films | [n] | [n] | [n] | [n]/5 |
+| Movies | [n] | [n] | [n] | [n]/5 |
 | Albums | [n] | [n] | [n] | [n]/5 |
 | Shows | [n] | [n] | [n] | [n]/5 |
 | Anime | [n] | [n] | [n] | [n]/5 |
@@ -110,7 +113,7 @@ not a database summary.]
 
 ### The Throughlines
 
-**[Theme 1]**: appears in [Title A] (book), [Title B] (film), [Title C] (album)
+**[Theme 1]**: appears in [Title A] (book), [Title B] (movie), [Title C] (album)
 [1-2 sentences on how this theme manifests differently across media]
 
 **[Theme 2]**: [same structure]

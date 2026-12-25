@@ -36,24 +36,22 @@ If the request is broad, start searching and let the collection shape the direct
 Using the **collection-insights** skill methodology, search systematically:
 
 ```
-get_stats()                                          # Collection shape
-search(media_type="book", query="theme")
-search(media_type="movie", query="theme")
-search(media_type="album", query="theme")
-search(media_type="show", query="theme")
-search(media_type="anime", query="theme")
-search(media_type="podcast", query="theme")
-search(media_type="game", query="theme")
-search_library(query="theme")                        # All eight types at once, by meaning
-get_by_rating(min_rating=4)                          # Top-rated for pattern matching
-get_timeline()                                       # Temporal patterns
-get_signals()                                        # Behavioral patterns
+# Every kind at once, by name and by meaning. Try the theme in two or three wordings
+search(query="theme")
+# One kind, when it needs a closer look
+search(query="theme", media_type="book")
+# Top-rated, for pattern matching
+query(sql="SELECT kind, title, creator, year, rating FROM me.items WHERE rating >= 4 ORDER BY rating DESC, added DESC LIMIT 60")
+# When things happened
+query(sql="SELECT i.kind, i.title, e.event_type, e.event_date FROM me.events e JOIN me.items i ON i.kind = e.kind AND i.id = e.item_id ORDER BY e.event_date DESC LIMIT 40")
 ```
 
 For pattern questions, lean on:
 ```
-get_by_rating(min_rating=5)                          # What do their favorites share?
-get_context()                                        # Broader behavioral signals
+# What do their favorites share?
+query(sql="SELECT kind, title, creator, year, genres FROM me.items WHERE rating = 5")
+# Their portrait, and what repeats
+get_taste(full=true)
 ```
 
 ### Step 3: Map the Connections
@@ -63,7 +61,7 @@ Identify where the thread appears:
 1. **Direct matches**: items explicitly about the theme
 2. **Indirect matches**: items where the theme lives beneath the surface
 3. **Surprising matches**: items you wouldn't expect to connect but do
-4. **Cross-media pairs**: a book and a film circling the same idea from different angles
+4. **Cross-media pairs**: a book and a movie circling the same idea from different angles
 
 For each connection, get details:
 ```
@@ -82,9 +80,8 @@ The thread should tell a story. Using the **collection-insights** skill patterns
 ### Step 5: Make It Experiential
 
 For the strongest connections, bring them to life:
-- Play a track that captures the mood: `get_track_previews()`
-- Embed a scene or video essay: `search_youtube()`
-- Quote a passage: `search_book_content()`
+- A song that captures the mood, or a scene or video essay: find it with your own web search and give the link
+- A passage from a book they uploaded: `search(query, in="books")`
 
 ### Step 6: Present the Discovery
 
@@ -104,7 +101,7 @@ not by media type. The most compelling connections first.]
 **[Title 1]** ([media type]) and **[Title 2]** ([media type])
 [How these two items connect through the theme, be specific]
 
-[Embedded media if available]
+[A link, if there is a good one]
 
 **[Title 3]** ([media type])
 [How this item carries the theme in a different direction]
@@ -131,5 +128,5 @@ of [unexplored angle] you might find interesting, [1-2 specific suggestions]."
 - Lead with the most interesting connection, not the most obvious one
 - Cross-media connections are more valuable than within-media ones, finding that a book and an album share DNA is more interesting than two similar books
 - If the search doesn't surface clear connections, say so. "This theme doesn't have deep roots in your collection yet" is a valid finding.
-- For time-based questions, lean on `get_timeline()` and present chronologically
+- For time-based questions, lean on `me.events` and `added` through `query`, and present chronologically
 - Always include at least one experiential element (audio, video, or quote)

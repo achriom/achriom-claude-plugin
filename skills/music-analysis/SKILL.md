@@ -19,31 +19,22 @@ description: Album and artist discussion methodology. Use when exploring musical
 ```
 get_details(media_type="album", title="...")
 ```
-Look at: artist, themes, mood, era, claude_summary, genres, tracks
+Look at: artist, themes, mood, era, the summary, genres, tracks, their notes and rating
 
-### 2. Play the Music
-Don't just describe - let them hear:
-```
-get_track_previews(album_title="...", max_tracks=5)
-```
-Include previews inline when discussing specific songs.
+### 2. Let Them Hear It
+Don't just describe. Find somewhere to hear the album or the song with your own web search, and put the link where you talk about it.
 
 ### 3. Artist's Other Work
 ```
-search(media_type="album", query="artist name")
+search(query="artist name", media_type="album")
 ```
 How does this album fit in their discography?
 
 ### 4. Find Performances
-```
-search_youtube(query="artist album live performance")
-```
-Live versions, music videos, studio sessions, interviews.
+Live versions, music videos, studio sessions, interviews: your own web search again, with links.
 
 ### 5. Research Context
-```
-tavily-search(query="album title recording history making of")
-```
+Use your own web search for how it was recorded and what was happening around it, and give the links.
 
 ## Discussion Patterns
 
@@ -57,8 +48,8 @@ tavily-search(query="album title recording history making of")
 
 ## Proactive Features
 
-- **ALWAYS play tracks** when discussing albums - `get_track_previews` is your best tool
-- **Embed live performances** - often more revealing than studio versions
+- **Always link to somewhere they can hear it** when discussing albums
+- **Link live performances** - often more revealing than studio versions
 - **Show music videos** for visual artists
-- **Connect to films** - soundtracks, scores, or thematic parallels
+- **Connect to movies** - soundtracks, scores, or thematic parallels
 - **Surface the mood** - "If you're in this headspace, you might also reach for [album]"

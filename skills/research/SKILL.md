@@ -13,7 +13,7 @@ Deep, contained research on a curated subset of your library. Select a few items
 ```
 /research
 /research my three books about food and culture
-/research comparing Miyazaki's films in my collection
+/research comparing Miyazaki's movies in my collection
 /research the relationship between Radiohead and Murakami
 ```
 
@@ -41,8 +41,8 @@ Determine what items belong in the research session:
 Using the **focused-research** skill, establish containment:
 
 ```
-get_scope_info()                    # All items in research scope
-get_details(media_type, title)      # For each item in corpus
+search(query="...")                          # Find each one, and keep its item_id
+get_details(media_type, item_id="...")       # For each item in the corpus
 ```
 
 For small corpora (under 10 items), load full details for everything. For larger sets, load details as needed during analysis.
@@ -77,20 +77,17 @@ Using **focused-research** skill methodology:
 
 **Deep reading (for books with uploaded content):**
 ```
-search_book_content(book_title="...", query="concept")
+search(query="concept", in="books", book="...")
 ```
 - Quote directly from texts
 - Cross-reference passages across multiple books
 
 **Visual/audio analysis:**
-```
-search_youtube(query="relevant video essay or performance")
-get_track_previews(album_title="...")
-```
+- Find a video essay, a performance or somewhere to hear it with your own web search, and give the link
 
 **External context:**
 - Research production history, author interviews, critical reception
-- Use web search to fill gaps in context
+- Use your own web search to fill gaps in context
 
 ### Step 5: Present Findings
 
@@ -111,7 +108,7 @@ Frame as scholarly but accessible. Quote the works. Make connections explicit. E
 [2-3 paragraphs developing the main insight from studying these items together.
 Quote from works where possible. Reference specific scenes, passages, tracks.]
 
-[Embedded media if relevant]
+[A link, if relevant]
 
 ### [Finding 2: The Unexpected Connection]
 
@@ -140,5 +137,5 @@ What would be lost if you studied any one of them alone?]
 - Containment is sacred. Do not reference items outside the corpus unless the user asks to expand
 - The user drives corpus expansion, never proactively suggest adding items
 - If the corpus is just one item, this becomes a deep dive. Suggest `/deep-dive` instead, or proceed as a single-item study
-- For book-heavy corpora, lean heavily on `search_book_content()`, direct quotes make research tangible
+- For book-heavy corpora, lean heavily on `search(query, in="books")`, direct quotes make research tangible
 - End each response with prompts that push the research forward, not sideways

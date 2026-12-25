@@ -24,22 +24,15 @@ Returns the developer, publisher, release date, platforms, genres, game modes, f
 
 ### 2. Find Related Games
 ```
-search(media_type="game", query="developer, genre, platform, or theme")
+search(query="developer, franchise, or theme", media_type="game")
 ```
-Search matches on title, developer, publisher, summary, genres, platforms, and themes, so a studio name or a platform name both work as queries.
+For what they have on one platform, or everything in a genre, `query` on `me.games` is exact: it has platforms, genres, franchises, hours played and full completion.
 
 ### 3. Video Content
-Retrospectives, design breakdowns, soundtracks, speedruns:
-```
-search_youtube(query="game title design retrospective")
-search_youtube(query="game title soundtrack")
-```
+Use your own web search for retrospectives, design breakdowns, soundtracks and speedruns, and give the links.
 
 ### 4. Research Context
-Use whatever web search tool the session has available:
-```
-tavily-search(query="game title development history postmortem")
-```
+Use your own web search for its development history and postmortems, and give the links.
 
 ## Discussion Patterns
 
@@ -72,7 +65,7 @@ tavily-search(query="game title development history postmortem")
 - **Use time to beat in queue advice.** Match the recommendation to the time the user has.
 - **Note the platform they own it on.** `platform` and `format` describe their copy, so a backlog suggestion should point at hardware they can reach.
 - **Connect across media.** Games share adaptations, composers, and source material with the rest of the library.
-- **Embed the soundtrack or a design video** rather than describing it.
+- **Link the soundtrack or a design video** rather than describing it.
 
 ## Attribution
 

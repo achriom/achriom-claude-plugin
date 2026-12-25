@@ -30,22 +30,19 @@ Offer, then accept the answer. Do not ask twice, and do not save a list the user
 ### Step 1: Save It
 
 ```
-add_to_list(list_name, media_type, title, note)
+add(what="list_entry", list="<name>", items=[
+  {media_type: "movie", title: "Paterson", note: "..."},
+  {url: "https://...", title: "...", creator: "...", note: "..."}
+])
 ```
 
-`add_to_list` creates the list when it does not exist, so a new list needs no setup call. Use `create_list(name, description)` only when the user wants a named, described list to fill later.
+Titles and web addresses go in one call, in order, up to 100. A new name makes the list, so it needs no setup call. Use `add(what="list", items=[{name, description}])` only when the user wants a named, described list to fill later. Find anything on the web with your own web search; the answer gives a video's length and the moments people name.
 
 The `note` field holds the reason an item earned its place. Fill it when the conversation gave you one, since the reason is what makes a list worth reopening.
 
 ### Step 2: Items Must Exist First
 
-A title on a list is a library item. If a title is not in the library yet, `lookup_item` then `add_item`, then add it to the list in the same turn. Say the item was added in half a line and move on.
-
-Web links need no library item. Several at once, titles and links mixed, in order:
-
-```
-add(what: "list_entry", list: "<name>", entries: [{media_type, title, note}, {url, title, creator, note}])
-```
+A title on a list is a library item. If a title is not in the library yet, `add(items=[...])` it, then add it to the list in the same turn. Say it was added in half a line and move on. Web addresses need no library item.
 
 ### Step 3: Read Before You Speak
 
@@ -59,17 +56,18 @@ Where the app can show it, `get_list` with a name draws the list itself, with Pl
 ### Step 4: Remove Cleanly
 
 ```
-remove_from_list(list_name, title)
+remove(what="list_entry", list="<name>", media_type, title)   # or url, for a web address
 ```
 
 Removing takes the item off the list and leaves it in the library. Say so, so nobody worries they deleted something.
 
 ## Notes
 
-- Lists cross media types by design. A list holding an album, two films, and a game is working as intended.
+- Lists cross media types by design. A list holding an album, two movies, and a game is working as intended.
 - Name lists the way the user talks. "Beach house" beats "Summer Media Queue".
-- To share a list when they ask: `set(target: "list", list: "<name>", fields: {visibility: "link"})`. The answer gives the address to send.
+- To share a list when they ask: `set(target="list", list="<name>", fields={visibility: "link"})`. The answer gives the address to send.
 - One list per idea. When a new grouping overlaps an old one, check `get_list()` first and offer to extend the list that already exists.
+- **If this connection has the longer set of tools** (you can see `remember` and `add_item`), entries go in `entries` rather than `items`, and `add_to_list` and `remove_from_list` do the same for one title.
 
 ## Voice
 

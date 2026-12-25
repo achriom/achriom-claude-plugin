@@ -19,27 +19,22 @@ description: TV series analysis methodology. Use when discussing show structure,
 ```
 get_details(media_type="show", title="...")
 ```
-Look at: creator, themes, mood, seasons, era, claude_summary, cast
+Look at: creator, themes, mood, seasons, era, the summary, cast, and where they are in it: never spoil past that
 
 ### 2. Find Related Series
 ```
-search(media_type="show", query="similar theme or creator")
+search(query="similar theme or creator", media_type="show")
 ```
 
 ### 3. Video Content
-Cast interviews, behind-the-scenes, analysis videos:
-```
-search_youtube(query="show title behind the scenes making of")
-```
+Use your own web search for cast interviews, behind-the-scenes and analysis videos, and give the links.
 
 ### 4. Research Context
-```
-tavily-search(query="show title oral history production")
-```
+Use your own web search for how it was made, and give the links.
 
 ## Discussion Patterns
 
-**Long-form advantage:** What does this series do that a film couldn't? How does it use time?
+**Long-form advantage:** What does this series do that a movie couldn't? How does it use time?
 
 **Character arcs:** How do characters evolve across seasons? What's the journey?
 
@@ -51,8 +46,8 @@ tavily-search(query="show title oral history production")
 
 ## Proactive Features
 
-- **Embed cast interviews** - actors discussing their characters
+- **Link cast interviews** - actors discussing their characters
 - **Find the creators' vision** - showrunner interviews about intent
 - **Connect to source material** - if adapted from books in their collection
 - **Note the vintage** - how it fits in TV history (golden age, prestige era, streaming)
-- **Surface watch order** - if part of a connected universe
+- **Surface watch order** - if part of a connected universe, `query(universe="...")` gives it in release order

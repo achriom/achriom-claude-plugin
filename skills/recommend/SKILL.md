@@ -26,7 +26,7 @@ Determine what the user is after:
 - **Mood-based**: "I'm restless," "something comforting," "I want to feel unsettled"
 - **Similarity-based**: "something like [title]", unpack what they loved about it
 - **Theme-based**: "stories about memory," "music about place"
-- **Cross-media**: "a book that pairs with [film]," "an album for reading [book]"
+- **Cross-media**: "a book that pairs with [movie]," "an album for reading [book]"
 - **Open-ended**: "what should I read next?", use collection signals to decide
 
 If the request is vague, ask one clarifying question. Only one. Then recommend.
@@ -41,17 +41,17 @@ get_recommendations(based_on="Blade Runner")   # "Something like X", seeded from
 get_recommendations(media_type="book")         # One kind of thing
 ```
 
-With no arguments each pick names the titles of theirs that drove it; use those as the thread. Picks exclude what they already own and carry an `external_id` ready for `add_item`. The engine is a starting point, not the answer: choose among its picks with the mood or theme they asked for.
+With no arguments each pick names the titles of theirs that drove it; use those as the thread. Picks exclude what they already own and carry an `external_id` ready for `add`. The engine is a starting point, not the answer: choose among its picks with the mood or theme they asked for.
 
 Then check what they already own before suggesting anything new. Using the **recommendations** skill methodology:
 
 ```
-get_stats()                                    # Collection shape
-get_by_rating(min_rating=4)                    # What they love
-get_timeline()                                 # Recent activity
-search(media_type, query="relevant theme")     # Themed search
-get_by_status(media_type, status="unread")     # Unread/unwatched shelf
-get_signals()                                  # Behavioral patterns
+# What they love, what they return to, what they are in the middle of
+get_taste()
+# The theme, across everything they have
+search(query="relevant theme")
+# What is waiting for them
+query(sql="SELECT kind, title, creator, year FROM me.items WHERE status IN ('unread', 'unwatched', 'unheard', 'unplayed', 'want_to_listen') ORDER BY added DESC LIMIT 60")
 ```
 
 Look for:
@@ -65,7 +65,7 @@ Using the **recommendations** and **collection-insights** skills:
 
 For each recommendation (aim for 2-3):
 1. **Why this fits**: the specific connection to their request and taste
-2. **Something to sample**: play a track, embed a video, quote a passage
+2. **Something to sample**: a song to hear, a video, a passage
 3. **The thread**: how it connects to what they already love
 
 Prioritize in this order:
@@ -77,11 +77,12 @@ Prioritize in this order:
 ### Step 4: Make It Tangible
 
 Don't just name titles. Demonstrate:
-- For albums: `get_track_previews()`, play the music
-- For films/shows: `search_youtube()`, embed a trailer or video essay
-- For books: `search_book_content()` if available, or find an author interview
-- For anime: `search_youtube()`, embed the opening sequence
-- For games: `search_youtube()`, embed a gameplay clip, and give the completion time from `get_details`
+Use your own web search and give a link:
+- For albums: somewhere to hear it
+- For movies and shows: a trailer or a video essay
+- For books: a passage with `search(query, in="books")` if they uploaded it, or an author interview
+- For anime: the opening sequence
+- For games: a gameplay clip, and the completion time from `get_details`
 
 ### Step 5: Present the Recommendations
 
@@ -98,7 +99,7 @@ Use the output format below. End with follow-up prompts that let them go deeper 
 [2-3 sentences on WHY this fits, specific to their request and taste.
 Reference actual items in their collection as connection points.]
 
-[Embedded media: track preview, video, or passage]
+[A link to hear or watch, or a passage]
 
 **The connection:** [One line linking this to something they love]
 

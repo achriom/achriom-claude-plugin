@@ -2,7 +2,7 @@
 
 The media memory layer for AI agents and their humans. Books, movies, albums, TV shows, anime, podcasts, games and manga, tracked, analyzed, and searchable from Claude, ChatGPT, or any MCP client.
 
-**75 tools** · **20 skills** (9 you can call by name) · **8 media types** · **Free for all accounts**
+**Ten tools that do everything** · **21 skills** (11 you can call by name) · **Books to board games** · **Free for all accounts**
 
 ---
 
@@ -28,7 +28,7 @@ Sign in with your Achriom account when prompted. No API keys or manual config ne
 |-------|-------------------|
 | `librarian` | Every conversation about your collection |
 | `book-analysis` | Literary analysis and author deep-dives |
-| `movie-analysis` | Film craft, directors, cinematography |
+| `movie-analysis` | Movie craft, directors, cinematography |
 | `music-analysis` | Albums, sound, production |
 | `show-analysis` | Series structure, seasonal arcs, ensemble dynamics |
 | `anime-analysis` | Studios, sakuga, adaptation, cultural context |
@@ -42,7 +42,7 @@ Sign in with your Achriom account when prompted. No API keys or manual config ne
 | Command | Description |
 |---------|-------------|
 | `/achriom:recommend` | Personalized recommendation by mood, theme, or similarity |
-| `/achriom:deep-dive` | Full analysis of a specific book, film, album, show, anime, podcast, or game |
+| `/achriom:deep-dive` | Full analysis of a specific book, movie, album, show, anime, podcast, or game |
 | `/achriom:discover` | Trace a theme or idea across your entire collection |
 | `/achriom:research` | Focused deep-study mode on a curated subset |
 | `/achriom:collection-review` | Full library audit, patterns, taste profile, gaps |
@@ -92,16 +92,15 @@ In Claude Code: `claude mcp add --transport http achriom https://mcp.achriom.com
 
 ## What the Tools Do
 
-- **Search**: by title, creator, genre, theme, mood, or rating, in one media type or across all eight by meaning
+- **Search**: by name or by meaning, across everything you keep at once, or in the catalogs for an exact edition
 - **Remember as you talk**: say "just finished Severance" or "I want to read Piranesi" and it's saved, with the date and rating you gave
-- **Ask anything**: one read-only query over your own library for questions no single tool answers ("albums I rated 4+ but never finished")
+- **Ask anything**: one read-only query over your own library for questions no single tool answers ("albums I rated 4+ but never finished"), counts and history included
 - **Your taste in brief**: what you loved, the creators you return to, what you're in the middle of, for any agent
 - **Item details**: full metadata with AI analysis and your notes
-- **Collection stats**: patterns across ratings, genres, themes, eras
 - **Read and write**: update ratings, status, notes, format, priority, and progress from any client
-- **Lists**: build named cross-media lists, add and remove items, read them back in order. Lists are private, and the Achriom app can turn one into a share link
+- **Lists**: build named cross-media lists, add and remove items, read them back in order. Titles and web links together, and every list can be played one stop at a time. Private until you ask to share one
 - **Games**: platforms, developer, franchise, game modes, time to beat, and a play status of its own (unplayed, playing, played, saved, on hold, abandoned)
-- **Edit and delete**: correct metadata, remove items, re-fetch AI analysis
+- **Edit and delete**: correct details, remove titles
 - **Recommendations**: what people with overlapping taste also keep, across all media or seeded from one title you own, drawn from other libraries in aggregate and never anyone's individual list
 - **A dated diary**: log finishes and re-reads, rewatches, and re-listens with dates (a year alone is kept as a year), set or fix started, finished, and added dates, and backfill up to 250 entries in one call
 - **Undo**: clear a rating, delete a logged event
@@ -109,11 +108,9 @@ In Claude Code: `claude mcp add --transport http achriom https://mcp.achriom.com
 - **Your page**: headline, currently, style, pins, your 9, favorites, reviews, and what's hidden
 - **Recently added**: your library in the order you added it
 - **Exact matching**: every tool that acts on one item takes its id as well as its title; an ambiguous title returns the candidates and changes nothing
-- **Bulk operations**: add or update multiple items at once
-- **Random pick**: let the librarian choose something from your collection
-- **Apple Music previews**: 30-second samples inline
-- **YouTube search**: trailers, interviews, video essays
-- **Book search**: semantic search inside uploaded EPUBs and PDFs
+- **Many at once**: add or change up to 250 titles in one go
+- **Book search**: by meaning, inside EPUBs and PDFs you uploaded
+- **The world outside**: trailers, interviews and essays come from your assistant's own web search
 
 Metadata sources: Open Library for books, TMDB for movies, TVDB for shows, Discogs for albums, AniList for anime and manga, Podcast Index for podcasts, and IGDB for games. Games metadata is powered by IGDB.com.
 
@@ -123,7 +120,7 @@ Metadata sources: Open Library for books, TMDB for movies, TVDB for shows, Disco
 
 Three prompts that show the core of it (with a few items in your library):
 
-1. **Build and read the library:** "Add Piranesi, In Rainbows and the film Arrival, then tell me what those three have in common."
+1. **Build and read the library:** "Add Piranesi, In Rainbows and the movie Arrival, then tell me what those three have in common."
 2. **Recommendations with a reason:** "/achriom:recommend something like Blade Runner, but a book."
 3. **A dated diary:** "I rewatched Heat last night and finished The Wire back in 2019. Log both, then show me my last five additions."
 
@@ -133,7 +130,7 @@ More: "/achriom:deep-dive OK Computer", "/achriom:discover memory across everyth
 
 - **The tools do not appear.** Open Settings, then Connectors (or Plugins) and check Achriom shows as connected. If not, remove it and add it again, then sign in.
 - **"Authentication required" or a sign-in loop.** Sign out of the connector and connect again; the sign-in is your Achriom account (Apple, Google or email).
-- **A title lands on the wrong edition or film.** Ask the librarian to look it up first ("look up Dune, the 1984 film"). When a title is ambiguous the tools return the candidates and change nothing; say which one you meant.
+- **A title lands on the wrong edition or movie.** Say the year or the maker ("Dune, the 1984 movie"). When a title is ambiguous the tools return the candidates and change nothing; say which one you meant.
 - **Something still does not work.** Write to [hello@achriom.com](mailto:hello@achriom.com) with what you asked and roughly when.
 
 ## Privacy and Support
@@ -144,9 +141,9 @@ More: "/achriom:deep-dive OK Computer", "/achriom:discover memory across everyth
 
 ## Requirements
 
-Free Achriom account required. MCP access is included on every plan. The monthly cap applies to librarian chat inside the Achriom app: 10 messages on Free, 200 on Pro.
+A free Achriom account. Everything here is included.
 
-[Sign up](https://app.achriom.com/login) · [Settings](https://app.achriom.com/settings) · [Support](mailto:hello@achriom.com)
+[Sign up](https://www.achriom.com/login) · [Settings](https://www.achriom.com/settings) · [Support](mailto:hello@achriom.com)
 
 ---
 

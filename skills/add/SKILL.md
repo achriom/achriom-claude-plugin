@@ -22,29 +22,43 @@ Turn whatever the user names into correctly identified library entries, with min
 
 Gather everything named, including works mentioned earlier in the conversation when the user says "these" or "what I mentioned."
 
-- Three or fewer items: `lookup_item(media_type, title)` per item, then `add_item` with the returned external_id for an exact match.
-- Four or more: `bulk_add_items`.
+One call for all of them, up to 250:
 
-Media types: book, movie, album, show, anime, podcast, game. Use anime for Japanese animation and show for live-action or Western series. For games, `add_item` also accepts `platform` (the hardware they own it on) and `format` (physical or digital); pass them whenever the user mentions either.
+```
+add(items=[
+  {media_type: "book", title: "Piranesi", creator: "Susanna Clarke"},
+  {media_type: "album", title: "In Rainbows", creator: "Radiohead"},
+  {media_type: "movie", title: "Arrival", year: 2016}
+])
+```
+
+Media types: book, movie, album, show, anime, podcast, game, manga, comic. Use anime for Japanese animation and show for live-action or Western series. Give the year or the maker whenever you know it: that is what finds the exact work, and nothing needs looking up first. When the exact version matters ("the 1984 one", "the Criterion"), `search(query, in="everywhere", media_type)` gives the `external_id` to add.
 
 ### Step 2: Disambiguate Only When It Matters
 
-Ask ONE quick question when the wrong match would genuinely hurt (remakes, common titles, same-name works by different creators). Never stall a ten-item intake on one ambiguous title: add the nine, flag the one. If a later write on a title comes back with candidates instead of a change, use the right one's `item_id`.
+Ask ONE quick question when the wrong match would genuinely hurt (remakes, common titles, same-name works by different creators). Never stall a ten-item intake on one ambiguous title: add the nine, flag the one. A title that could be two works comes back with the choices and is not added; the others are.
 
 ### Step 3: Carry the Context
 
-If they mentioned status or feeling alongside ("finished it last week," "halfway through," "loved it"), set it in the same pass:
+If they mentioned status or feeling alongside ("finished it last week," "halfway through," "loved it"), put it in the same call:
 
 ```
-update_status(media_type, title, status)
-set_progress(...)            # partway through a book
-mark_tv_watched(...)         # episodes watched
-update_rating(...)           # when they volunteered a verdict
-set_dates(media_type, title, finished_at="2024-03")   # when they said when; a year alone stays a year
-log_event(media_type, title, event_type, event_date)  # "read it again last summer": a repeat, not the first finish
+add(items=[
+  {media_type: "book", title: "Project Hail Mary", happened: "finished", date: "2024-03", rating: 5},
+  {media_type: "book", title: "Dune", happened: "again", date: "2025"},
+  {media_type: "movie", title: "Heat", year: 1995, happened: "want"}
+])
 ```
 
-For a pasted history with dates (a reading log, a watch diary, an export), add the items, then send the dates in one `bulk_log_events` call (up to 250). Ambiguous titles are skipped and reported, never guessed; tell the user which ones and ask.
+- `happened`: finished, started, want, gave_up, or again (another time through something they had finished).
+- `date`: a day, a month or a year; a year alone stays a year. A finish with no date is saved as today, so pass "unknown" when they don't remember.
+- `rating`: stars out of 5, only when they volunteered a verdict.
+- Partway through a book: `set(target="item", media_type="book", title, fields={progress: {current_page: 120}})`. Episodes: the **watched** skill.
+- The copy they own ("on vinyl", "for the Switch"): `describe(topic="item", media_type)` gives the field.
+
+A pasted history with dates (a reading log, a watch diary, an export) goes the same way, up to 250 in one call. Ambiguous titles are reported, never guessed; tell the user which ones and ask.
+
+**If this connection has the longer set of tools** (you can see `remember` and `add_item`), the same jobs are `bulk_add_items` for the titles, `remember` for one with what happened, and `bulk_log_events` for the dates.
 
 ### Step 4: Confirm, Then Notice
 

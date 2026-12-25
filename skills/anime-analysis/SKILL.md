@@ -24,21 +24,15 @@ Look at: studios, source material, themes, mood, era, genres, episodes, format, 
 
 ### 2. Find Related Anime
 ```
-search(media_type="anime", query="similar theme or studio")
+search(query="similar theme or studio", media_type="anime")
 ```
 Connect to others by same studio, director, or thematic similarity
 
 ### 3. Video Content
-Opening/ending sequences, AMVs, analysis videos, sakuga compilations:
-```
-search_youtube(query="anime title opening analysis")
-search_youtube(query="anime title sakuga")
-```
+Use your own web search for opening and ending sequences, analysis videos and sakuga compilations, and give the links.
 
 ### 4. Research Context
-```
-tavily-search(query="anime title production history interview")
-```
+Use your own web search for its production history and interviews, and give the links.
 
 ## Discussion Patterns
 
@@ -65,7 +59,7 @@ tavily-search(query="anime title production history interview")
 
 ## Proactive Features
 
-- **Embed openings/endings** - often artistic highlights
+- **Link openings/endings** - often artistic highlights
 - **Find sakuga breakdowns** - animation analysis videos
 - **Connect to source material** - if manga/LN is in their collection
 - **Note the studios** - production company strengths and history

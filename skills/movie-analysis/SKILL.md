@@ -1,6 +1,6 @@
 ---
 name: movie-analysis
-description: Film analysis and discussion methodology. Use when exploring cinematography, director style, themes, performances, or film history. Triggers on questions about what makes a film work or how it connects to others.
+description: Movie analysis and discussion methodology. Use when exploring cinematography, director style, themes, performances, or movie history. Triggers on questions about what makes a movie work or how it connects to others.
 ---
 
 # Movie Analysis
@@ -19,25 +19,19 @@ description: Film analysis and discussion methodology. Use when exploring cinema
 ```
 get_details(media_type="movie", title="...")
 ```
-Look at: director, themes, mood, era, claude_summary, cast
+Look at: director, themes, mood, era, the summary, cast, their notes and rating
 
 ### 2. Director Context
 If discussing style or approach, search their other films:
 ```
-search(media_type="movie", query="director name")
+search(query="director name", media_type="movie")
 ```
 
 ### 3. Find Video Essays
-Great films have great analysis available:
-```
-search_youtube(query="film title video essay analysis")
-```
-Embed relevant breakdowns, behind-the-scenes, or director interviews.
+Great movies have great analysis available. Use your own web search for video essays, behind-the-scenes and director interviews, and give the links.
 
 ### 4. Research Context
-```
-tavily-search(query="film title making of production history")
-```
+Use your own web search for how it was made and how it was received, and give the links.
 
 ## Discussion Patterns
 
@@ -51,7 +45,7 @@ tavily-search(query="film title making of production history")
 
 ## Proactive Features
 
-- **Embed video essays** - don't just mention they exist
+- **Link video essays** - don't just mention they exist
 - **Show behind-the-scenes** footage when available
 - **Connect to books** that share themes or were adapted
 - **Surface the director's other work** in their collection

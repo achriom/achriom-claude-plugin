@@ -10,7 +10,7 @@ Most people who install Achriom have nothing in it yet. Get a few titles in, qui
 
 ## Step 1: Look Once
 
-Call `get_stats`. If they already have titles, say one line about what is there and offer `/recommend`, `/discover` or `/portrait` instead. Do not run this skill on a full library.
+Call `get_taste`. If they already have titles, say one line about what is there and offer `/recommend`, `/discover` or `/portrait` instead. Do not run this skill on a full library.
 
 ## Step 2: Ask One Question
 
@@ -20,10 +20,20 @@ If they say they keep a list somewhere else (Letterboxd, Goodreads, StoryGraph, 
 
 ## Step 3: Add What They Name
 
-- Three or fewer: `lookup_item(media_type, title)`, then `add_item` with the returned external_id.
-- More than three: `bulk_add_items`, with `year` on every item and `external_id` where you know it. Report its counts as returned.
+One `add`, however many they named, with what they said about each:
 
-When they gave a status ("finished", "halfway", "want to"), set it after adding: `update_status` for one, `bulk_update_status` for several. Ask about a match only when the wrong one would really matter.
+```
+add(items=[
+  {media_type: "book", title: "Piranesi", creator: "Susanna Clarke", happened: "finished", rating: 5, date: "unknown"},
+  {media_type: "movie", title: "Heat", year: 1995, happened: "want"}
+])
+```
+
+Give the year or the maker when you know them; nothing needs looking up first. `happened` is finished, started, want, gave_up or again, and only when they said so. A finish with no date is saved as today, so when it wasn't today give the date, or "unknown". A title that could be two works comes back as a question: ask it, and add the rest.
+
+If they tapped covers on a card, those are already saved. Don't add them again.
+
+**If this connection has the longer set of tools** (you can see `remember` and `add_item`), the same jobs are `remember` for one and `bulk_add_items` for several.
 
 ## Step 4: Count to Ten
 

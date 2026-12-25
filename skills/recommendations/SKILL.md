@@ -1,6 +1,6 @@
 ---
 name: recommendations
-description: Cross-media recommendation methodology. Use when suggesting what to read, watch, listen to, or play next. Considers mood, themes, and patterns across all seven media types. Triggers on "what should I..." or "recommend" questions.
+description: Cross-media recommendation methodology. Use when suggesting what to read, watch, listen to, or play next. Considers mood, themes, and patterns across every kind of media. Triggers on "what should I..." or "recommend" questions.
 ---
 
 # Recommendations
@@ -17,7 +17,7 @@ description: Cross-media recommendation methodology. Use when suggesting what to
 
 **Mine their collection first.** They already own things they haven't explored. Surface those before suggesting new acquisitions.
 
-**Cross-media connections.** If they loved a book's themes, find the film or album that shares that spirit.
+**Cross-media connections.** If they loved a book's themes, find the movie or album that shares that spirit.
 
 **Respect their taste.** Their ratings and notes tell you what resonates. Use that signal.
 
@@ -31,33 +31,26 @@ What are they really asking for? Mood? Theme? Similar to something specific?
 
 ### 3. Check Their Collection
 ```
-get_stats()  # Overall shape
-get_by_rating(media_type, min_rating=4)  # What they love
-search(media_type, query="relevant theme")
-get_timeline(media_type)  # Recent engagement
+get_taste()                       # What they love and what they are in the middle of
+search(query="relevant theme")    # Across everything they have
 ```
 
 ### 4. Find Unread/Unwatched Gems
-Search for items with matching themes the user has not started. The status word varies by type: `unread` for books, `unwatched` for movies, shows, and anime, `unheard` for albums, `unplayed` for games. Podcasts use `want_to_listen` through `get_by_status`.
+Look for matching titles the user has not started. The status word varies by kind: `unread` for books, manga and comics, `unwatched` for movies, shows, and anime, `unheard` for albums, `unplayed` for games, `want_to_listen` for podcasts.
 ```
-search(media_type="book", query="theme", filter="unread")
-search(media_type="game", query="theme", filter="unplayed")
-get_by_status(media_type="podcast", status="want_to_listen")
+query(sql="SELECT kind, title, creator, year FROM me.items WHERE status IN ('unread', 'unwatched', 'unheard', 'unplayed', 'want_to_listen') ORDER BY added DESC LIMIT 60")
 ```
 For games, weigh the completion time from `get_details`. A recommendation that costs 60 hours needs a better reason than one that costs 8.
 
 ### 5. Cross-Media Bridge
-If they loved a book, search films:
+If they loved a book, search their movies:
 ```
-search(media_type="movie", query="theme from book")
+search(query="theme from book", media_type="movie")
 ```
-Make explicit connections: "The melancholy in [book] shows up visually in [film]..."
+Make explicit connections: "The melancholy in [book] shows up visually in [movie]..."
 
 ### 6. Research New Suggestions
-If nothing in collection fits, research:
-```
-tavily-search(query="books similar to [title] theme")
-```
+If nothing in the collection fits, research it with your own web search.
 
 ## Recommendation Patterns
 
@@ -67,10 +60,10 @@ tavily-search(query="books similar to [title] theme")
 
 **The thematic thread:** "This theme of isolation runs through your highest-rated items. Here's where else it appears..."
 
-**The cross-pollination:** "The director of [film] was influenced by [author] - you have both in your library."
+**The cross-pollination:** "The director of [movie] was influenced by [author] - you have both in your library."
 
 ## Always Include
 
 - **Why** this recommendation fits (don't just list titles)
-- **Something to sample** - a track preview, a YouTube clip, a book passage
+- **Something to sample** - a link to a song or a clip, a book passage
 - **The connection** to what they already love
