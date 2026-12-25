@@ -1,12 +1,12 @@
 ---
 name: lists
-description: Curated cross-media lists. Save a grouping that came up in conversation, read back what is on a list, and keep lists accurate across books, movies, albums, shows, anime, podcasts, and games
+description: Curated cross-media lists. Save a grouping that came up in conversation, read back what is on a list, and keep lists accurate across books, movies, albums, shows, anime, podcasts, games, and web links
 argument-hint: "<list name, or 'save these as a list'>"
 ---
 
 # /lists: Keep the Groupings That Matter
 
-A list is a mixtape for a collection: a handful of things from any media type, gathered because they belong together. Lists are private to the user and can be shared from the Achriom app with a private link.
+A list is a mixtape for a collection: a handful of things from any media type, gathered because they belong together. Lists are private until the person asks to share one. Every list can also be played, one stop at a time; for a list made to be played, use the paths skill.
 
 ## Invocation
 
@@ -39,7 +39,13 @@ The `note` field holds the reason an item earned its place. Fill it when the con
 
 ### Step 2: Items Must Exist First
 
-Lists point at library items. If a title is not in the library yet, `lookup_item` then `add_item`, then add it to the list in the same turn. Say the item was added in half a line and move on.
+A title on a list is a library item. If a title is not in the library yet, `lookup_item` then `add_item`, then add it to the list in the same turn. Say the item was added in half a line and move on.
+
+Web links need no library item. Several at once, titles and links mixed, in order:
+
+```
+add(what: "list_entry", list: "<name>", entries: [{media_type, title, note}, {url, title, creator, note}])
+```
 
 ### Step 3: Read Before You Speak
 
@@ -48,7 +54,7 @@ get_list(name)      # one list, in order
 get_list()          # every list, with counts
 ```
 
-Never describe a list from conversation memory. Call `get_list` and report what came back. A list the user built weeks ago is the part you are most likely to get wrong.
+Where the app can show it, `get_list` with a name draws the list itself, with Play, so don't type its contents out again. Never describe a list from conversation memory. Call `get_list` and report what came back. A list the user built weeks ago is the part you are most likely to get wrong.
 
 ### Step 4: Remove Cleanly
 
@@ -62,7 +68,7 @@ Removing takes the item off the list and leaves it in the library. Say so, so no
 
 - Lists cross media types by design. A list holding an album, two films, and a game is working as intended.
 - Name lists the way the user talks. "Beach house" beats "Summer Media Queue".
-- Sharing happens in the app. When someone wants to send a list to a friend, point them at the list in Achriom, where a private share link can be created.
+- To share a list when they ask: `set(target: "list", list: "<name>", fields: {visibility: "link"})`. The answer gives the address to send.
 - One list per idea. When a new grouping overlaps an old one, check `get_list()` first and offer to extend the list that already exists.
 
 ## Voice

@@ -50,6 +50,7 @@ Sign in with your Achriom account when prompted. No API keys or manual config ne
 | `/achriom:add` | Fast intake of whatever you name, identified correctly |
 | `/achriom:watched` | Log what you watched with dates: episodes, rewatches, where you left off |
 | `/achriom:lists` | Save, read, and edit curated cross-media lists |
+| `/achriom:paths` | Make a list that plays, one stop at a time |
 | `/achriom:portrait` | Your Taste Portrait, read back to you |
 
 ---
