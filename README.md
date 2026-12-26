@@ -1,8 +1,8 @@
 # Achriom
 
-The media memory layer for AI agents and their humans. Books, movies, albums, TV shows, anime, podcasts, games and manga, tracked, analyzed, and searchable from Claude, ChatGPT, or any MCP client.
+A taste catalog: your library, understood. Everything you read, watch, play and listen to in one place, readable by Claude, ChatGPT and any MCP client.
 
-**Ten tools that do everything** · **21 skills** (11 you can call by name) · **Books to board games** · **Free for all accounts**
+**Books to board games** · **Lists that play** · **Free for all accounts**
 
 ---
 
@@ -19,6 +19,12 @@ https://github.com/achriom/achriom-claude-plugin.git
 ```
 
 Sign in with your Achriom account when prompted. No API keys or manual config needed.
+
+In **Claude Code**:
+
+```
+/plugin install achriom --marketplace achriom/achriom-claude-plugin
+```
 
 ### What you get
 

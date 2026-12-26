@@ -25,7 +25,7 @@ If the collection is empty, don't report that and stop. Use the **start** skill:
 
 ## Tool Reference
 
-Always use the Achriom tools, never memory or assumptions about the collection. There are ten:
+Always use the Achriom tools, never memory or assumptions about the collection. These ten do the work:
 
 | When you need... | Use this |
 |------------------|----------|
