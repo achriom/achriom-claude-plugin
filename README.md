@@ -6,25 +6,11 @@ A taste catalog: your library, understood. Everything you read, watch, play and 
 
 ---
 
-## Claude Plugin (Recommended)
+## Setting it up
 
-The full librarian experience, skills and your collection, in one install.
+**Claude, with this plugin (recommended).** The skills and your library together. In Claude, open the plugins page, look for Achriom, add it, and sign in with your Achriom account. No API key is needed.
 
-### Install
-
-In **claude.ai** or **Claude Desktop**: go to **Settings**, then **Plugins**, click **Add plugins**, and paste this URL:
-
-```
-https://github.com/achriom/achriom-claude-plugin.git
-```
-
-Sign in with your Achriom account when prompted. No API keys or manual config needed.
-
-In **Claude Code**:
-
-```
-/plugin install achriom --marketplace achriom/achriom-claude-plugin
-```
+**Any assistant, tools only.** ChatGPT, Claude and other MCP clients can connect to your library without the skills. The steps and the address are on the [Achriom setup page](https://www.achriom.com/mcp/).
 
 ### What you get
 
@@ -61,47 +47,12 @@ In **Claude Code**:
 
 ---
 
-## Claude.ai Connector (Tools Only)
-
-MCP tools without the librarian skills.
-
-1. Open **Settings** and go to **Connectors**
-2. Click **Add** and choose **Add custom connector**
-3. Enter a name (e.g. Achriom) and paste the URL below
-4. Click **Add**, then **Connect** to sign in with your Achriom account
-
-```
-https://mcp.achriom.com/mcp
-```
-
-No API key needed, authentication is handled via OAuth.
-
----
-
-## ChatGPT
-
-Install the official Achriom app from the [ChatGPT app store](https://chatgpt.com/apps/achriom/asdk_app_698a63a87aa081918a6532ccf4cbc1a1).
-
----
-
-## Other MCP Clients
-
-Any MCP client that connects to remote servers with OAuth (Claude Code, Cursor, and others) can use the same URL and sign in with your Achriom account:
-
-```
-https://mcp.achriom.com/mcp
-```
-
-In Claude Code: `claude mcp add --transport http achriom https://mcp.achriom.com/mcp`, then sign in when prompted.
-
----
-
 ## What the Tools Do
 
 - **Search**: by name or by meaning, across everything you keep at once, or in the catalogs for an exact edition
 - **Remember as you talk**: say "just finished Severance" or "I want to read Piranesi" and it's saved, with the date and rating you gave
 - **Ask anything**: one read-only query over your own library for questions no single tool answers ("albums I rated 4+ but never finished"), counts and history included
-- **Your taste in brief**: what you loved, the creators you return to, what you're in the middle of, for any agent
+- **Your taste in brief**: what you loved, the creators you return to, what you're in the middle of
 - **Item details**: full metadata with AI analysis and your notes
 - **Read and write**: update ratings, status, notes, format, priority, and progress from any client
 - **Lists**: build named cross-media lists, add and remove items, read them back in order. Titles and web links together, and every list can be played one stop at a time. Private until you ask to share one
@@ -134,27 +85,17 @@ More: "/achriom:deep-dive OK Computer", "/achriom:discover memory across everyth
 
 ## Troubleshooting
 
-- **The tools do not appear.** Open Settings, then Connectors (or Plugins) and check Achriom shows as connected. If not, remove it and add it again, then sign in.
+- **The tools do not appear.** In Claude, look at your connectors and plugins and check Achriom shows as connected. If not, remove it and add it again, then sign in.
 - **"Authentication required" or a sign-in loop.** Sign out of the connector and connect again; the sign-in is your Achriom account (Apple, Google or email).
 - **A title lands on the wrong edition or movie.** Say the year or the maker ("Dune, the 1984 movie"). When a title is ambiguous the tools return the candidates and change nothing; say which one you meant.
-- **Something still does not work.** Write to [hello@achriom.com](mailto:hello@achriom.com) with what you asked and roughly when.
+- **Something still does not work.** Write to hello@achriom.com with what you asked and roughly when.
 
 ## Privacy and Support
 
-- **Privacy policy:** [achriom.com/privacy](https://achriom.com/privacy). The connector reads and writes only your own Achriom library. It does not read your Claude conversations, memory or files; it sees only what Claude sends in a tool call.
-- **Terms:** [achriom.com/terms](https://achriom.com/terms)
-- **Support and security reports:** [hello@achriom.com](mailto:hello@achriom.com)
+The connector reads and writes only your own Achriom library. It does not read your Claude conversations, memory or files; it sees only what Claude sends in a tool call.
 
-## Requirements
+- [Privacy policy](https://achriom.com/privacy)
+- [Terms](https://achriom.com/terms)
+- Support and security reports: hello@achriom.com
 
-A free Achriom account. Everything here is included.
-
-[Sign up](https://www.achriom.com/login) · [Settings](https://www.achriom.com/settings) · [Support](mailto:hello@achriom.com)
-
----
-
-## Find Us
-
-- [Smithery](https://smithery.ai/servers/achriom/achriom)
-- [Glama](https://glama.ai/mcp/connectors/com.achriom.mcp/achriom)
-- [MCP.so](https://mcp.so/server/achriom/achriom)
+An Achriom account is all you need, and everything here is included.

@@ -16,23 +16,22 @@ description: Deep book discussion methodology. Use when exploring themes, author
 ## Analysis Approach
 
 ### 1. Gather Context
-```
-get_details(media_type="book", title="...")
-```
+
+- `get_details(media_type="book", title="...")`
+
 Look at: themes, era, the summary, genres, their notes and rating
 
 ### 2. Search Content (if uploaded)
 If they uploaded the book:
-```
-search(query="theme or concept", in="books", book="...")
-```
+
+- `search(query="theme or concept", in="books", book="...")`
+
 Quote actual passages - don't paraphrase when you can cite.
 
 ### 3. Find Connections
 Search for related books in the collection:
-```
-search(query="similar theme or author")
-```
+
+- `search(query="similar theme or author")`
 
 ### 4. Enrich with Research
 Use your own web search for author context, historical background, and critical reception, and give the links.

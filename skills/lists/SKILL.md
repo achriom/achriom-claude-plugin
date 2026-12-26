@@ -10,12 +10,10 @@ A list is a mixtape for a collection: a handful of things from any media type, g
 
 ## Invocation
 
-```
-/lists
-/lists Halloween marathon
-/lists save these as a list
-/lists what's on my beach house list?
-```
+- /lists
+- /lists Halloween marathon
+- /lists save these as a list
+- /lists what's on my beach house list?
 
 ## When to Offer a List
 
@@ -29,12 +27,7 @@ Offer, then accept the answer. Do not ask twice, and do not save a list the user
 
 ### Step 1: Save It
 
-```
-add(what="list_entry", list="<name>", items=[
-  {media_type: "movie", title: "Paterson", note: "..."},
-  {url: "https://...", title: "...", creator: "...", note: "..."}
-])
-```
+- `add(what="list_entry", list="<name>", items=[{media_type: "movie", title: "Paterson", note: "..."}, {url: "the address", title: "...", creator: "...", note: "..."}])`
 
 Titles and web addresses go in one call, in order, up to 100. A new name makes the list, so it needs no setup call. Use `add(what="list", items=[{name, description}])` only when the user wants a named, described list to fill later. Find anything on the web with your own web search; the answer gives a video's length and the moments people name.
 
@@ -46,18 +39,14 @@ A title on a list is a library item. If a title is not in the library yet, `add(
 
 ### Step 3: Read Before You Speak
 
-```
-get_list(name)      # one list, in order
-get_list()          # every list, with counts
-```
+- `get_list(name)` (one list, in order)
+- `get_list()` (every list, with counts)
 
 Where the app can show it, `get_list` with a name draws the list itself, with Play, so don't type its contents out again. Never describe a list from conversation memory. Call `get_list` and report what came back. A list the user built weeks ago is the part you are most likely to get wrong.
 
 ### Step 4: Remove Cleanly
 
-```
-remove(what="list_entry", list="<name>", media_type, title)   # or url, for a web address
-```
+- `remove(what="list_entry", list="<name>", media_type, title)` (or url, for a web address)
 
 Removing takes the item off the list and leaves it in the library. Say so, so nobody worries they deleted something.
 

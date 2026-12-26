@@ -17,15 +17,15 @@ description: Game analysis methodology. Use when exploring design, systems, deve
 ## Analysis Approach
 
 ### 1. Gather Game Details
-```
-get_details(media_type="game", title="...")
-```
+
+- `get_details(media_type="game", title="...")`
+
 Returns the developer, publisher, release date, platforms, genres, game modes, franchise, themes, mood, time to beat, critic score, and the user's own play status, platform, format, rating, and notes.
 
 ### 2. Find Related Games
-```
-search(query="developer, franchise, or theme", media_type="game")
-```
+
+- `search(query="developer, franchise, or theme", media_type="game")`
+
 For what they have on one platform, or everything in a genre, `query` on `me.games` is exact: it has platforms, genres, franchises, hours played and full completion.
 
 ### 3. Video Content

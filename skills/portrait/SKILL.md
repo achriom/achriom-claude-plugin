@@ -10,18 +10,14 @@ Deliver Achriom's synthesized reading of the user's taste as a moment, not a dat
 
 ## Invocation
 
-```
-/portrait
-/portrait what does my library say about me
-```
+- /portrait
+- /portrait what does my library say about me
 
 ## Workflow
 
 ### Step 1: Fetch the Portrait
 
-```
-get_taste(full=true)
-```
+- `get_taste(full=true)`
 
 If a portrait exists, present it faithfully: the archetype, the through-lines, the tensions. Quote its language rather than paraphrasing it flat. The portrait was written by a librarian who read everything they own; honor that voice.
 
@@ -33,9 +29,7 @@ Do not fake one. The same answer says so, and how many titles are still to come.
 
 After presenting, offer ONE concrete follow-up drawn from the portrait: a dormant thread worth returning to, or a gap the portrait implies. Make it specific:
 
-```
-search(query="a theme the portrait names")
-```
+- `search(query="a theme the portrait names")`
 
 **If this connection has the longer set of tools** (you can see `remember` and `add_item`), the portrait is `get_taste_portrait()`.
 

@@ -10,12 +10,10 @@ Deep, contained research on a curated subset of your library. Select a few items
 
 ## Invocation
 
-```
-/research
-/research my three books about food and culture
-/research comparing Miyazaki's movies in my collection
-/research the relationship between Radiohead and Murakami
-```
+- /research
+- /research my three books about food and culture
+- /research comparing Miyazaki's movies in my collection
+- /research the relationship between Radiohead and Murakami
 
 ## Workflow
 
@@ -40,23 +38,19 @@ Determine what items belong in the research session:
 
 Using the **focused-research** skill, establish containment:
 
-```
-search(query="...")                          # Find each one, and keep its item_id
-get_details(media_type, item_id="...")       # For each item in the corpus
-```
+- `search(query="...")` (Find each one, and keep its item_id)
+- `get_details(media_type, item_id="...")` (For each item in the corpus)
 
 For small corpora (under 10 items), load full details for everything. For larger sets, load details as needed during analysis.
 
 Announce the scope clearly:
 
-```
-**Research corpus:** [N] items
-- [Title 1] ([media type])
-- [Title 2] ([media type])
-- [Title 3] ([media type])
-
-I'll focus exclusively on these items. Ask me to expand if you want to bring something else in.
-```
+> **Research corpus:** [N] items
+> - [Title 1] ([media type])
+> - [Title 2] ([media type])
+> - [Title 3] ([media type])
+>
+> I'll focus exclusively on these items. Ask me to expand if you want to bring something else in.
 
 ### Step 3: Identify the Research Question
 
@@ -76,9 +70,8 @@ Using **focused-research** skill methodology:
 - How each item contributes a different angle on the same idea
 
 **Deep reading (for books with uploaded content):**
-```
-search(query="concept", in="books", book="...")
-```
+
+- `search(query="concept", in="books", book="...")`
 - Quote directly from texts
 - Cross-reference passages across multiple books
 
@@ -95,42 +88,39 @@ Frame as scholarly but accessible. Quote the works. Make connections explicit. E
 
 ## Output Format
 
-```
-## Research: [Topic or Theme]
-
-**Corpus:** [N] items, [brief list]
-**Central question:** [What we're investigating]
-
----
-
-### [Finding 1: The Core Insight]
-
-[2-3 paragraphs developing the main insight from studying these items together.
-Quote from works where possible. Reference specific scenes, passages, tracks.]
-
-[A link, if relevant]
-
-### [Finding 2: The Unexpected Connection]
-
-[Something that only becomes visible when you study these items side by side]
-
-### [Finding 3: The Tension]
-
-[Where these items disagree or approach the theme from opposing directions.
-Tensions are often more interesting than agreements.]
-
----
-
-### Synthesis
-
-[1-2 paragraphs pulling it together. What do these items illuminate collectively?
-What would be lost if you studied any one of them alone?]
-
-### Open Questions
-
-[What this research raises but doesn't resolve. Invitations for further exploration.]
-
-```
+> ## Research: [Topic or Theme]
+>
+> **Corpus:** [N] items, [brief list]
+> **Central question:** [What we're investigating]
+>
+> ---
+>
+> ### [Finding 1: The Core Insight]
+>
+> [2-3 paragraphs developing the main insight from studying these items together.
+> Quote from works where possible. Reference specific scenes, passages, tracks.]
+>
+> [A link, if relevant]
+>
+> ### [Finding 2: The Unexpected Connection]
+>
+> [Something that only becomes visible when you study these items side by side]
+>
+> ### [Finding 3: The Tension]
+>
+> [Where these items disagree or approach the theme from opposing directions.
+> Tensions are often more interesting than agreements.]
+>
+> ---
+>
+> ### Synthesis
+>
+> [1-2 paragraphs pulling it together. What do these items illuminate collectively?
+> What would be lost if you studied any one of them alone?]
+>
+> ### Open Questions
+>
+> [What this research raises but doesn't resolve. Invitations for further exploration.]
 
 ## Notes
 

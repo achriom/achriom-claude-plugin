@@ -16,18 +16,18 @@ description: Album and artist discussion methodology. Use when exploring musical
 ## Analysis Approach
 
 ### 1. Gather Album Details
-```
-get_details(media_type="album", title="...")
-```
+
+- `get_details(media_type="album", title="...")`
+
 Look at: artist, themes, mood, era, the summary, genres, tracks, their notes and rating
 
 ### 2. Let Them Hear It
 Don't just describe. Find somewhere to hear the album or the song with your own web search, and put the link where you talk about it.
 
 ### 3. Artist's Other Work
-```
-search(query="artist name", media_type="album")
-```
+
+- `search(query="artist name", media_type="album")`
+
 How does this album fit in their discography?
 
 ### 4. Find Performances

@@ -16,15 +16,14 @@ description: TV series analysis methodology. Use when discussing show structure,
 ## Analysis Approach
 
 ### 1. Gather Show Details
-```
-get_details(media_type="show", title="...")
-```
+
+- `get_details(media_type="show", title="...")`
+
 Look at: creator, themes, mood, seasons, era, the summary, cast, and where they are in it: never spoil past that
 
 ### 2. Find Related Series
-```
-search(query="similar theme or creator", media_type="show")
-```
+
+- `search(query="similar theme or creator", media_type="show")`
 
 ### 3. Video Content
 Use your own web search for cast interviews, behind-the-scenes and analysis videos, and give the links.

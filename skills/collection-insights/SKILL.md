@@ -22,23 +22,27 @@ Collections are autobiographical. The patterns reveal:
 - What they avoid
 
 ### 1. Map the Territory
-```
-# Their portrait, what they return to, and what repeats
-get_taste(full=true)
-# What is here, by kind
-query(sql="SELECT kind, status, count(*) AS n, round(avg(rating), 1) AS stars FROM me.items GROUP BY kind, status ORDER BY kind")
-# What they love, across every kind
-query(sql="SELECT kind, title, creator, year, rating FROM me.items WHERE rating >= 4 ORDER BY rating DESC, added DESC LIMIT 60")
-# When things happened
-query(sql="SELECT i.kind, i.title, e.event_type, e.event_date FROM me.events e JOIN me.items i ON i.kind = e.kind AND i.id = e.item_id ORDER BY e.event_date DESC LIMIT 40")
-```
+Their portrait, what they return to, and what repeats:
+
+- `get_taste(full=true)`
+
+What is here, by kind:
+
+- `query(sql="SELECT kind, status, count(*) AS n, round(avg(rating), 1) AS stars FROM me.items GROUP BY kind, status ORDER BY kind")`
+
+What they love, across every kind:
+
+- `query(sql="SELECT kind, title, creator, year, rating FROM me.items WHERE rating >= 4 ORDER BY rating DESC, added DESC LIMIT 60")`
+
+When things happened:
+
+- `query(sql="SELECT i.kind, i.title, e.event_type, e.event_date FROM me.events e JOIN me.items i ON i.kind = e.kind AND i.id = e.item_id ORDER BY e.event_date DESC LIMIT 40")`
 
 ### 2. Find Recurring Themes
 Search across all media types for common threads:
-```
-search(query="isolation")                       # every kind at once
-search(query="isolation", media_type="book")    # one kind, for a closer look
-```
+
+- `search(query="isolation")` (every kind at once)
+- `search(query="isolation", media_type="book")` (one kind, for a closer look)
 
 `search` looks by name and by meaning together, so the theme's own words don't have to appear anywhere. To count or compare, use `query`.
 

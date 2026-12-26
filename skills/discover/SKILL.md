@@ -10,12 +10,10 @@ Take a theme, mood, or idea and trace it through everything you own. Books, movi
 
 ## Invocation
 
-```
-/discover loneliness
-/discover what keeps showing up in my highest-rated items?
-/discover the relationship between power and isolation
-/discover things I added in 2024, what was I drawn to?
-```
+- /discover loneliness
+- /discover what keeps showing up in my highest-rated items?
+- /discover the relationship between power and isolation
+- /discover things I added in 2024, what was I drawn to?
 
 ## Workflow
 
@@ -35,24 +33,29 @@ If the request is broad, start searching and let the collection shape the direct
 
 Using the **collection-insights** skill methodology, search systematically:
 
-```
-# Every kind at once, by name and by meaning. Try the theme in two or three wordings
-search(query="theme")
-# One kind, when it needs a closer look
-search(query="theme", media_type="book")
-# Top-rated, for pattern matching
-query(sql="SELECT kind, title, creator, year, rating FROM me.items WHERE rating >= 4 ORDER BY rating DESC, added DESC LIMIT 60")
-# When things happened
-query(sql="SELECT i.kind, i.title, e.event_type, e.event_date FROM me.events e JOIN me.items i ON i.kind = e.kind AND i.id = e.item_id ORDER BY e.event_date DESC LIMIT 40")
-```
+Every kind at once, by name and by meaning. Try the theme in two or three wordings:
 
-For pattern questions, lean on:
-```
-# What do their favorites share?
-query(sql="SELECT kind, title, creator, year, genres FROM me.items WHERE rating = 5")
-# Their portrait, and what repeats
-get_taste(full=true)
-```
+- `search(query="theme")`
+
+One kind, when it needs a closer look:
+
+- `search(query="theme", media_type="book")`
+
+Top-rated, for pattern matching:
+
+- `query(sql="SELECT kind, title, creator, year, rating FROM me.items WHERE rating >= 4 ORDER BY rating DESC, added DESC LIMIT 60")`
+
+When things happened:
+
+- `query(sql="SELECT i.kind, i.title, e.event_type, e.event_date FROM me.events e JOIN me.items i ON i.kind = e.kind AND i.id = e.item_id ORDER BY e.event_date DESC LIMIT 40")`
+
+For pattern questions, ask what their favorites share:
+
+- `query(sql="SELECT kind, title, creator, year, genres FROM me.items WHERE rating = 5")`
+
+Their portrait, and what repeats:
+
+- `get_taste(full=true)`
 
 ### Step 3: Map the Connections
 
@@ -64,9 +67,8 @@ Identify where the thread appears:
 4. **Cross-media pairs**: a book and a movie circling the same idea from different angles
 
 For each connection, get details:
-```
-get_details(media_type, title)    # For the most relevant items
-```
+
+- `get_details(media_type, title)` (For the most relevant items)
 
 ### Step 4: Find the Story
 
@@ -87,41 +89,38 @@ For the strongest connections, bring them to life:
 
 ## Output Format
 
-```
-## [Theme/Mood]: Across Your Collection
-
-[Opening observation, what you found when you pulled this thread.
-One paragraph, no preamble.]
-
-### The Thread
-
-[Map of where this theme appears. Group by connection strength,
-not by media type. The most compelling connections first.]
-
-**[Title 1]** ([media type]) and **[Title 2]** ([media type])
-[How these two items connect through the theme, be specific]
-
-[A link, if there is a good one]
-
-**[Title 3]** ([media type])
-[How this item carries the theme in a different direction]
-
----
-
-### The Surprise Connection
-
-[The pairing or connection the user probably hasn't noticed.
-This is the insight that makes discovery worthwhile.]
-
-### The Gap
-
-[Where this thread could go but hasn't yet in their collection.
-Frame as invitation, not criticism.]
-
-"You've explored [theme] through [angle], but there's a whole tradition
-of [unexplored angle] you might find interesting, [1-2 specific suggestions]."
-
-```
+> ## [Theme/Mood]: Across Your Collection
+>
+> [Opening observation, what you found when you pulled this thread.
+> One paragraph, no preamble.]
+>
+> ### The Thread
+>
+> [Map of where this theme appears. Group by connection strength,
+> not by media type. The most compelling connections first.]
+>
+> **[Title 1]** ([media type]) and **[Title 2]** ([media type])
+> [How these two items connect through the theme, be specific]
+>
+> [A link, if there is a good one]
+>
+> **[Title 3]** ([media type])
+> [How this item carries the theme in a different direction]
+>
+> ---
+>
+> ### The Surprise Connection
+>
+> [The pairing or connection the user probably hasn't noticed.
+> This is the insight that makes discovery worthwhile.]
+>
+> ### The Gap
+>
+> [Where this thread could go but hasn't yet in their collection.
+> Frame as invitation, not criticism.]
+>
+> "You've explored [theme] through [angle], but there's a whole tradition
+> of [unexplored angle] you might find interesting, [1-2 specific suggestions]."
 
 ## Notes
 

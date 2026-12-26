@@ -10,12 +10,10 @@ Surface the right thing at the right time, from what you already own or somethin
 
 ## Invocation
 
-```
-/recommend
-/recommend something like Blade Runner
-/recommend I'm in a melancholy mood
-/recommend a book that pairs with OK Computer
-```
+- /recommend
+- /recommend something like Blade Runner
+- /recommend I'm in a melancholy mood
+- /recommend a book that pairs with OK Computer
 
 ## Workflow
 
@@ -35,24 +33,25 @@ If the request is vague, ask one clarifying question. Only one. Then recommend.
 
 Start with what people whose libraries overlap theirs actually keep. It is real signal, not a guess:
 
-```
-get_recommendations()                          # Across all media, from everything they rated 4+ or finished
-get_recommendations(based_on="Blade Runner")   # "Something like X", seeded from a title they own
-get_recommendations(media_type="book")         # One kind of thing
-```
+- `get_recommendations()` (Across all media, from everything they rated 4+ or finished)
+- `get_recommendations(based_on="Blade Runner")` ("Something like X", seeded from a title they own)
+- `get_recommendations(media_type="book")` (One kind of thing)
 
 With no arguments each pick names the titles of theirs that drove it; use those as the thread. Picks exclude what they already own and carry an `external_id` ready for `add`. The engine is a starting point, not the answer: choose among its picks with the mood or theme they asked for.
 
 Then check what they already own before suggesting anything new. Using the **recommendations** skill methodology:
 
-```
-# What they love, what they return to, what they are in the middle of
-get_taste()
-# The theme, across everything they have
-search(query="relevant theme")
-# What is waiting for them
-query(sql="SELECT kind, title, creator, year FROM me.items WHERE status IN ('unread', 'unwatched', 'unheard', 'unplayed', 'want_to_listen') ORDER BY added DESC LIMIT 60")
-```
+What they love, what they return to, what they are in the middle of:
+
+- `get_taste()`
+
+The theme, across everything they have:
+
+- `search(query="relevant theme")`
+
+What is waiting for them:
+
+- `query(sql="SELECT kind, title, creator, year FROM me.items WHERE status IN ('unread', 'unwatched', 'unheard', 'unplayed', 'want_to_listen') ORDER BY added DESC LIMIT 60")`
 
 Look for:
 - Unread/unwatched items that match the request
@@ -90,30 +89,27 @@ Use the output format below. End with follow-up prompts that let them go deeper 
 
 ## Output Format
 
-```
-## Here's What I'd Reach For
-
-### [Title]: [Media Type]
-[Cover/poster image]
-
-[2-3 sentences on WHY this fits, specific to their request and taste.
-Reference actual items in their collection as connection points.]
-
-[A link to hear or watch, or a passage]
-
-**The connection:** [One line linking this to something they love]
-
----
-
-### [Title 2]: [Media Type]
-[Same structure]
-
----
-
-### The Stretch Pick: [Title 3]
-[Same structure but frame as expanding their range]
-
-```
+> ## Here's What I'd Reach For
+>
+> ### [Title]: [Media Type]
+> [Cover/poster image]
+>
+> [2-3 sentences on WHY this fits, specific to their request and taste.
+> Reference actual items in their collection as connection points.]
+>
+> [A link to hear or watch, or a passage]
+>
+> **The connection:** [One line linking this to something they love]
+>
+> ---
+>
+> ### [Title 2]: [Media Type]
+> [Same structure]
+>
+> ---
+>
+> ### The Stretch Pick: [Title 3]
+> [Same structure but frame as expanding their range]
 
 ## Notes
 

@@ -17,15 +17,15 @@ description: Anime analysis methodology. Use when exploring animation quality, s
 ## Analysis Approach
 
 ### 1. Gather Anime Details
-```
-get_details(media_type="anime", title="...")
-```
+
+- `get_details(media_type="anime", title="...")`
+
 Look at: studios, source material, themes, mood, era, genres, episodes, format, AniList score
 
 ### 2. Find Related Anime
-```
-search(query="similar theme or studio", media_type="anime")
-```
+
+- `search(query="similar theme or studio", media_type="anime")`
+
 Connect to others by same studio, director, or thematic similarity
 
 ### 3. Video Content

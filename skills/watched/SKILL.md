@@ -10,14 +10,12 @@ Episode-level tracking with the friction of a sentence, like a friend keeping sc
 
 ## Invocation
 
-```
-/watched two more episodes of Severance
-/watched Andor through S2E5
-/watched where was I on Silo?
-/watched what should I catch up on
-/watched Heat again last night
-/watched finished The Wire back in 2019
-```
+- /watched two more episodes of Severance
+- /watched Andor through S2E5
+- /watched where was I on Silo?
+- /watched what should I catch up on
+- /watched Heat again last night
+- /watched finished The Wire back in 2019
 
 ## Workflow
 
@@ -25,10 +23,8 @@ Episode-level tracking with the friction of a sentence, like a friend keeping sc
 
 "I watched X" or "caught up through S2E5" means exactly that:
 
-```
-add(what="episode", items=[{title: "Andor", season: 2, episode: 5, through: true}])   # everything up to it
-add(what="episode", items=[{title: "Severance", season: 2, episode: 4}])               # just that one
-```
+- `add(what="episode", items=[{title: "Andor", season: 2, episode: 5, through: true}])` (everything up to it)
+- `add(what="episode", items=[{title: "Severance", season: 2, episode: 4}])` (just that one)
 
 The answer says what is up next. "Two more episodes" counts on from where they are, so read that first (Step 2).
 
@@ -36,9 +32,7 @@ Watching through an episode means everything up to it. Do not ask episode-by-epi
 
 ### Step 2: Answer "Where Was I"
 
-```
-get_details(media_type="show", title)
-```
+- `get_details(media_type="show", title)`
 
 Its last part, "Where they are", has it. Answer with the next unwatched episode by name and number, plus one line of where the story stands if the overview supports it. Never spoil beyond what they have seen.
 
@@ -46,21 +40,13 @@ Its last part, "Where they are", has it. Answer with the next unwatched episode 
 
 When they are returning after time away:
 
-```
-query(sql="SELECT title, current_season, current_episode FROM me.shows WHERE status = 'watching' ORDER BY added DESC")
-```
+- `query(sql="SELECT title, current_season, current_episode FROM me.shows WHERE status = 'watching' ORDER BY added DESC")`
 
 List their in-progress shows compactly, next episode each, then update whichever they name.
 
 ### Step 4: Movies, Rewatches, and Dates
 
-```
-add(items=[
-  {media_type: "movie", title: "Arrival", happened: "finished", date: "2026-09-25"},
-  {media_type: "movie", title: "Heat", year: 1995, happened: "again", date: "2026-09-25"},
-  {media_type: "show", title: "The Wire", happened: "finished", date: "2019"}
-])
-```
+- `add(items=[{media_type: "movie", title: "Arrival", happened: "finished", date: "2026-09-25"}, {media_type: "movie", title: "Heat", year: 1995, happened: "again", date: "2026-09-25"}, {media_type: "show", title: "The Wire", happened: "finished", date: "2019"}])`
 
 "Again" is for a rewatch ("watched Heat again", "rewatched all of Twin Peaks"): it shows in their history without erasing the first time.
 

@@ -10,11 +10,9 @@ Turn whatever the user names into correctly identified library entries, with min
 
 ## Invocation
 
-```
-/add Piranesi, In Rainbows, and the movie Arrival
-/add I just finished Project Hail Mary, loved it
-/add everything I mentioned above
-```
+- /add Piranesi, In Rainbows, and the movie Arrival
+- /add I just finished Project Hail Mary, loved it
+- /add everything I mentioned above
 
 ## Workflow
 
@@ -24,13 +22,7 @@ Gather everything named, including works mentioned earlier in the conversation w
 
 One call for all of them, up to 250:
 
-```
-add(items=[
-  {media_type: "book", title: "Piranesi", creator: "Susanna Clarke"},
-  {media_type: "album", title: "In Rainbows", creator: "Radiohead"},
-  {media_type: "movie", title: "Arrival", year: 2016}
-])
-```
+- `add(items=[{media_type: "book", title: "Piranesi", creator: "Susanna Clarke"}, {media_type: "album", title: "In Rainbows", creator: "Radiohead"}, {media_type: "movie", title: "Arrival", year: 2016}])`
 
 Media types: book, movie, album, show, anime, podcast, game, manga, comic. Use anime for Japanese animation and show for live-action or Western series. Give the year or the maker whenever you know it: that is what finds the exact work, and nothing needs looking up first. When the exact version matters ("the 1984 one", "the Criterion"), `search(query, in="everywhere", media_type)` gives the `external_id` to add.
 
@@ -42,13 +34,9 @@ Ask ONE quick question when the wrong match would genuinely hurt (remakes, commo
 
 If they mentioned status or feeling alongside ("finished it last week," "halfway through," "loved it"), put it in the same call:
 
-```
-add(items=[
-  {media_type: "book", title: "Project Hail Mary", happened: "finished", date: "2024-03", rating: 5},
-  {media_type: "book", title: "Dune", happened: "again", date: "2025"},
-  {media_type: "movie", title: "Heat", year: 1995, happened: "want"}
-])
-```
+- `add(items=[{media_type: "book", title: "Project Hail Mary", happened: "finished", date: "2024-03", rating: 5}, {media_type: "book", title: "Dune", happened: "again", date: "2025"}, {media_type: "movie", title: "Heat", year: 1995, happened: "want"}])`
+
+What goes in each:
 
 - `happened`: finished, started, want, gave_up, or again (another time through something they had finished).
 - `date`: a day, a month or a year; a year alone stays a year. A finish with no date is saved as today, so pass "unknown" when they don't remember.

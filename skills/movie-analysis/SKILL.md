@@ -16,16 +16,15 @@ description: Movie analysis and discussion methodology. Use when exploring cinem
 ## Analysis Approach
 
 ### 1. Gather Film Details
-```
-get_details(media_type="movie", title="...")
-```
+
+- `get_details(media_type="movie", title="...")`
+
 Look at: director, themes, mood, era, the summary, cast, their notes and rating
 
 ### 2. Director Context
 If discussing style or approach, search their other films:
-```
-search(query="director name", media_type="movie")
-```
+
+- `search(query="director name", media_type="movie")`
 
 ### 3. Find Video Essays
 Great movies have great analysis available. Use your own web search for video essays, behind-the-scenes and director interviews, and give the links.

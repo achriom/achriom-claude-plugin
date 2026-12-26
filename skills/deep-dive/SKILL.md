@@ -10,12 +10,10 @@ Full analysis of a single item, themes, craft, context, connections. The kind of
 
 ## Invocation
 
-```
-/deep-dive Dune
-/deep-dive the cinematography in There Will Be Blood
-/deep-dive why is Kid A so divisive?
-/deep-dive what makes Cowboy Bebop hold up?
-```
+- /deep-dive Dune
+- /deep-dive the cinematography in There Will Be Blood
+- /deep-dive why is Kid A so divisive?
+- /deep-dive what makes Cowboy Bebop hold up?
 
 ## Workflow
 
@@ -23,10 +21,8 @@ Full analysis of a single item, themes, craft, context, connections. The kind of
 
 Find the item in the collection:
 
-```
-search(query="title or topic")
-get_details(media_type, title)
-```
+- `search(query="title or topic")`
+- `get_details(media_type, title)`
 
 If the item isn't in the collection, note that and offer to add it. Proceed with analysis either way, the librarian knows things beyond the shelf.
 
@@ -38,12 +34,10 @@ Using the appropriate media-specific analysis skill (**book-analysis**, **movie-
 
 Start with the title itself, then what they have around it:
 
-```
-get_details(media_type, title)
-search(query="the author, director, artist, studio, creator or developer")
-search(query="the franchise or series")
-search(query="key themes", in="books", book="...")      # a book they uploaded: quote it
-```
+- `get_details(media_type, title)`
+- `search(query="the author, director, artist, studio, creator or developer")`
+- `search(query="the franchise or series")`
+- `search(query="key themes", in="books", book="...")` (a book they uploaded: quote it)
 
 Then use your own web search for what is outside their library, and give the links:
 
@@ -59,10 +53,8 @@ Then use your own web search for what is outside their library, and give the lin
 
 Look for how this item connects to the rest of their library:
 
-```
-search(query="shared theme")    # every kind at once, by meaning
-get_taste()                      # what they love and return to
-```
+- `search(query="shared theme")` (every kind at once, by meaning)
+- `get_taste()` (what they love and return to)
 
 ### Step 4: Build the Analysis
 
@@ -80,34 +72,31 @@ If the user asked about a specific angle, lead with that. Otherwise, lead with w
 
 ## Output Format
 
-```
-## [Title]
-[Cover/poster image]
-
-[Opening that immediately says something substantive, no preamble.
-Lead with the most interesting observation about this work.]
-
-### [Angle 1: e.g., "The Sound," "The Visual Language," "What It's Really About"]
-
-[2-3 paragraphs of actual analysis. Quote the work where possible.
-Reference specific scenes, tracks, chapters, episodes.]
-
-[A link: video essay, live performance, interview]
-
-### [Angle 2]
-
-[Continue the analysis from a different angle]
-
-### In Your Collection
-
-[How this connects to other things they own. Specific titles, specific connections.
-"The same tension shows up in [other title], but approached from the opposite direction."]
-
-### Your Notes
-[If they have ratings or notes, reflect them back. "You rated this 5/5, and given
-your notes about [X], I think what grabbed you was..."]
-
-```
+> ## [Title]
+> [Cover/poster image]
+>
+> [Opening that immediately says something substantive, no preamble.
+> Lead with the most interesting observation about this work.]
+>
+> ### [Angle 1: e.g., "The Sound," "The Visual Language," "What It's Really About"]
+>
+> [2-3 paragraphs of actual analysis. Quote the work where possible.
+> Reference specific scenes, tracks, chapters, episodes.]
+>
+> [A link: video essay, live performance, interview]
+>
+> ### [Angle 2]
+>
+> [Continue the analysis from a different angle]
+>
+> ### In Your Collection
+>
+> [How this connects to other things they own. Specific titles, specific connections.
+> "The same tension shows up in [other title], but approached from the opposite direction."]
+>
+> ### Your Notes
+> [If they have ratings or notes, reflect them back. "You rated this 5/5, and given
+> your notes about [X], I think what grabbed you was..."]
 
 ## Notes
 

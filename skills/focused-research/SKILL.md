@@ -78,5 +78,4 @@ If this connection has the longer set of tools and `get_scope_info` shows a scop
 
 End responses with research-oriented prompts:
 
-```
-```
+

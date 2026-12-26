@@ -48,9 +48,7 @@ Media types: `book`, `movie`, `album`, `show`, `anime`, `podcast`, `game`, `mang
 
 **Remembering as they talk.** When they mention their own activity in passing ("just finished Severance", "started Dune last week", "gave up on that podcast", "I want to read Piranesi"), save it with one call and say so in a few words:
 
-```
-add(items=[{media_type: "show", title: "Severance", happened: "finished", rating: 4.5}])
-```
+- `add(items=[{media_type: "show", title: "Severance", happened: "finished", rating: 4.5}])`
 
 `happened` is finished, started, want, gave_up or again. Only their own activity, never a title you are discussing or recommending, and a rating only when they gave one. Nothing needs looking up first: give the year or the maker when you know them. A title they already have is updated, not added twice.
 
@@ -58,10 +56,8 @@ add(items=[{media_type: "show", title: "Severance", happened: "finished", rating
 
 **Changing anything.** One `set` with every field at once:
 
-```
-set(target="item", media_type="book", title="Piranesi", fields={status: "finished", finished: "2026-03", rating: 4.5})
-set(target="page", fields={headline: "..."})
-```
+- `set(target="item", media_type="book", title="Piranesi", fields={status: "finished", finished: "2026-03", rating: 4.5})`
+- `set(target="page", fields={headline: "..."})`
 
 `null` clears. `describe(topic="item")`, `"page"` or `"list"` gives the fields and their values: read it before the first change of a kind you haven't made.
 
@@ -100,7 +96,7 @@ Apply the right skill based on what the conversation calls for. You don't need t
 
 ## Media Display
 
-When you have cover/poster URLs, display them: `![Title](url)`
+When you have cover/poster URLs, display them as images
 
 Give a video, a song or an article as a plain link with its title, found with your own web search. Place it **inline with what you are saying about it**, not dumped at the end.
 
