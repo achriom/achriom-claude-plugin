@@ -17,7 +17,7 @@ A list is a mixtape for a collection: a handful of things from any media type, g
 
 ## When to Offer a List
 
-Conversations produce groupings on their own. Someone plans a weekend, works through a director, or builds a stack for a trip. When four or five items have gathered around one idea, offer once, in a single line, and name the list you would make:
+Conversations produce groupings on their own. Someone plans a weekend, works through a director, or gathers books for a trip. When four or five items have gathered around one idea, offer once, in a single line, and name the list you would make:
 
 > "That's a list. Want me to save it as Sunday Melancholy?"
 
@@ -35,7 +35,7 @@ The `note` field holds the reason an item earned its place. Fill it when the con
 
 ### Step 2: Items Must Exist First
 
-A title on a list is a library item. If a title is not in the library yet, `add(items=[...])` it, then add it to the list in the same turn. Say it was added in half a line and move on. Web addresses need no library item.
+A title on a list is a library item. If a title is not in the library yet, save it with `add(items=[...])`, then put it on the list in the same turn. Say it was added in half a line and move on. Web addresses need no library item.
 
 ### Step 3: Read Before You Speak
 

@@ -69,4 +69,4 @@ Use your own web search for its development history and postmortems, and give th
 
 ## Attribution
 
-Games metadata is powered by IGDB.com. Credit it when you present game metadata at length.
+Games metadata is powered by IGDB. Credit it when you present game metadata at length.
