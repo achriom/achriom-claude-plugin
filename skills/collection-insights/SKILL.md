@@ -36,7 +36,7 @@ What they love, across every kind:
 
 When things happened:
 
-- `query(sql="SELECT i.kind, i.title, e.event_type, e.event_date FROM me.events e JOIN me.items i ON i.kind = e.kind AND i.id = e.item_id ORDER BY e.event_date DESC LIMIT 40")`
+- `query` over their history, newest first, joined to the titles. `describe(topic="query")` gives the names of the history view and its columns.
 
 ### 2. Find Recurring Themes
 Search across all media types for common threads:

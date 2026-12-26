@@ -26,7 +26,7 @@ Returns the developer, publisher, release date, platforms, genres, game modes, f
 
 - `search(query="developer, franchise, or theme", media_type="game")`
 
-For what they have on one platform, or everything in a genre, `query` on `me.games` is exact: it has platforms, genres, franchises, hours played and full completion.
+For what they have on one platform, or everything in a genre, `query` on the games view is exact (`describe(topic="query")` names it): it has platforms, genres, franchises, hours played and full completion.
 
 ### 3. Video Content
 Use your own web search for retrospectives, design breakdowns, soundtracks and speedruns, and give the links.

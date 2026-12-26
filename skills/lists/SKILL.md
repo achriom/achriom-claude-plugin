@@ -29,7 +29,7 @@ Offer, then accept the answer. Do not ask twice, and do not save a list the user
 
 - `add(what="list_entry", list="<name>", items=[{media_type: "movie", title: "Paterson", note: "..."}, {url: "the address", title: "...", creator: "...", note: "..."}])`
 
-Titles and web addresses go in one call, in order, up to 100. A new name makes the list, so it needs no setup call. Use `add(what="list", items=[{name, description}])` only when the user wants a named, described list to fill later. Find anything on the web with your own web search; the answer gives a video's length and the moments people name.
+Titles and web addresses go in one call, in order, up to 100. A new name makes the list, so there is nothing to create first. Use `add(what="list", items=[{name, description}])` only when the user wants a named, described list to fill later. Find anything on the web with your own web search; the answer gives a video's length and the moments people name.
 
 The `note` field holds the reason an item earned its place. Fill it when the conversation gave you one, since the reason is what makes a list worth reopening.
 

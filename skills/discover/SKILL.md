@@ -47,7 +47,7 @@ Top-rated, for pattern matching:
 
 When things happened:
 
-- `query(sql="SELECT i.kind, i.title, e.event_type, e.event_date FROM me.events e JOIN me.items i ON i.kind = e.kind AND i.id = e.item_id ORDER BY e.event_date DESC LIMIT 40")`
+- `query` over their history, newest first, joined to the titles. `describe(topic="query")` gives the names of the history view and its columns.
 
 For pattern questions, ask what their favorites share:
 
@@ -127,5 +127,5 @@ For the strongest connections, bring them to life:
 - Lead with the most interesting connection, not the most obvious one
 - Cross-media connections are more valuable than within-media ones, finding that a book and an album share DNA is more interesting than two similar books
 - If the search doesn't surface clear connections, say so. "This theme doesn't have deep roots in your collection yet" is a valid finding.
-- For time-based questions, lean on `me.events` and `added` through `query`, and present chronologically
+- For time-based questions, lean on their history and the date added, through `query`, and present chronologically
 - Always include at least one experiential element (audio, video, or quote)

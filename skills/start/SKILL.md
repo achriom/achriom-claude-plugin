@@ -1,6 +1,6 @@
 ---
 name: start
-description: Set up Achriom for someone new. Use when they have just connected Achriom, ask how to begin or what it does, or their library is empty. Gets their first titles in, brings an existing list over from another app, and gets them to the ten titles that make their Taste Portrait
+description: Welcome someone new to Achriom. Use when they have just connected Achriom, ask how to begin or what it does, or their library is empty. Gets their first titles in, brings an existing list over from another app, and gets them to the ten titles that make their Taste Portrait
 argument-hint: "(no arguments, or the titles they want in first)"
 ---
 

@@ -52,7 +52,7 @@ Media types: `book`, `movie`, `album`, `show`, `anime`, `podcast`, `game`, `mang
 
 `happened` is finished, started, want, gave_up or again. Only their own activity, never a title you are discussing or recommending, and a rating only when they gave one. Nothing needs looking up first: give the year or the maker when you know them. A title they already have is updated, not added twice.
 
-**Reading anything.** `query` runs one read-only SELECT over their own data. `me.items` has every title of every kind, `me.events` their history, `me.lists` and `me.list_items` their lists. Call `describe(topic="query")` before going past `me.items`: it names every view and column. Count and sort in SQL rather than reading rows.
+**Reading anything.** `query` runs one read-only SELECT over their own data. `me.items` has every title of every kind, and there are views for their history and their lists. Call `describe(topic="query")` before going past `me.items`: it names every view and column. Count and sort in SQL rather than reading rows.
 
 **Changing anything.** One `set` with every field at once:
 
