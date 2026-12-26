@@ -10,7 +10,7 @@ A taste catalog: your library, understood. Everything you read, watch, play and 
 
 **Claude, with this plugin (recommended).** The skills and your library together. In Claude, open the plugins page, look for Achriom, add it, and sign in with your Achriom account. No API key is needed.
 
-**Any assistant, tools only.** ChatGPT, Claude and other MCP clients can connect to your library without the skills. The steps and the address are on the [Achriom setup page](https://www.achriom.com/mcp/).
+**Any assistant, tools only.** ChatGPT, Claude and other MCP clients can connect to your library without the skills. The steps and the address are on the MCP page of the [Achriom site](https://achriom.com).
 
 ### What you get
 
